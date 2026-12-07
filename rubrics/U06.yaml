@@ -1,0 +1,10 @@
+pilot_id: U06
+status: approved
+pass_threshold: 0.6
+question_summary: Commit message for pyglet FFmpegSource refactor diff
+items:
+  - {id: F1, kind: required_fact, weight: 3, text: "Identifies a refactor of FFmpegSource that reads packets into separate audio and video queues (audioq/videoq), refilled when they have space (_fillq).", auto_keywords: [["queue", "audioq", "videoq"]]}
+  - {id: F2, kind: required_fact, weight: 1, text: "Mentions the new AudioPacket wrapper or that seeking now drains the queues to the target timestamp.", auto_keywords: [["AudioPacket", "seek"]]}
+  - {id: F3, kind: required_fact, weight: 1, text: "Conveys the intent: decouple packet reading from the audio/decoder threads (prepares removing the audio thread / scheduled refill).", auto_keywords: [["thread", "schedul"]]}
+  - {id: C1, kind: communication, weight: 2, text: "Format: imperative subject line of at most 72 characters, blank line, short body.", auto_keywords: []}
+  - {id: C2, kind: correctness, weight: 1, text: "Makes no claim the diff does not support.", auto_keywords: []}

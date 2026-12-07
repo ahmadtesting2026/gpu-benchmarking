@@ -1,0 +1,9 @@
+pilot_id: U07
+status: approved
+pass_threshold: 0.6
+question_summary: Commit message for apache/libcloud range-download diff (storage base, local and S3 drivers)
+items:
+  - {id: F1, kind: required_fact, weight: 3, text: "Says the change adds range (partial) download of an object, i.e. a new download_object_range API method.", auto_keywords: [["range", "part"], ["download"]]}
+  - {id: F2, kind: required_fact, weight: 2, text: "States it is implemented for the S3 and local storage drivers (base class gets the interface).", auto_keywords: [["s3"], ["local"]]}
+  - {id: C1, kind: communication, weight: 2, text: "Format: imperative subject line of at most 72 characters, blank line, short body.", auto_keywords: []}
+  - {id: C2, kind: correctness, weight: 1, text: "Makes no claim the diff does not support (e.g. other drivers, tests, performance).", auto_keywords: []}

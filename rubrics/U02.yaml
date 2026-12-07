@@ -1,0 +1,11 @@
+pilot_id: U02
+status: approved
+pass_threshold: 0.6
+question_summary: How qibo's gate fusion merges gates into FusedGate objects
+items:
+  - {id: F1, kind: required_fact, weight: 2, text: "Describes Circuit.fuse as the entry point that converts queue gates to FusedGate (to_fused / FusedGate.from_gate) and builds the fused circuit (from_fused).", auto_keywords: [["fuse"], ["from_gate", "to_fused"]]}
+  - {id: F2, kind: required_fact, weight: 2, text: "Explains the neighbour graph: left/right neighbours per qubit tracking temporally adjacent gates.", auto_keywords: [["neighbor", "neighbour"]]}
+  - {id: F3, kind: required_fact, weight: 2, text: "States the fusion constraint: gates are fused only if not already marked and the combined qubit set stays within max_qubits (can_fuse).", auto_keywords: [["max_qubits"]]}
+  - {id: F4, kind: required_fact, weight: 1, text: "Mentions that the fused unitary is built by composing constituent gate matrices (e.g. backend asmatrix_fused with Kronecker products / transposition).", auto_keywords: [["asmatrix_fused", "matrix"]]}
+  - {id: F5, kind: required_fact, weight: 1, text: "Notes that marked (absorbed) gates are dropped and single-gate FusedGates are replaced by the original gate in the final circuit.", auto_keywords: [["marked"]]}
+  - {id: C1, kind: correctness, weight: 1, text: "Names real files (src/qibo/models/circuit.py, src/qibo/gates/special.py) and does not describe a mechanism absent from the code.", auto_keywords: [["circuit.py"], ["special.py"]]}

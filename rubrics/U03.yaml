@@ -1,0 +1,10 @@
+pilot_id: U03
+status: approved
+pass_threshold: 0.6
+question_summary: Core components of docker-py's API version compatibility system
+items:
+  - {id: F1, kind: required_fact, weight: 2, text: "Names the version constants DEFAULT_DOCKER_API_VERSION and MINIMUM_DOCKER_API_VERSION in docker/constants.py (values 1.41 / 1.21 at this commit).", auto_keywords: [["DEFAULT_DOCKER_API_VERSION"], ["MINIMUM_DOCKER_API_VERSION"]]}
+  - {id: F2, kind: required_fact, weight: 2, text: "Explains version='auto' detection via APIClient._retrieve_server_version (reads ApiVersion from the version endpoint).", auto_keywords: [["_retrieve_server_version", "auto"]]}
+  - {id: F3, kind: required_fact, weight: 2, text: "Describes the minimum_version decorator (docker/utils/decorators.py) that raises InvalidVersion for unsupported calls.", auto_keywords: [["minimum_version"]]}
+  - {id: F4, kind: required_fact, weight: 1, text: "Mentions comparison helpers compare_version / version_lt / version_gte in docker/utils.", auto_keywords: [["version_lt", "version_gte", "compare_version"]]}
+  - {id: F5, kind: required_fact, weight: 1, text: "Mentions the InvalidVersion error and the check that rejects API versions below the minimum at client initialisation.", auto_keywords: [["InvalidVersion"]]}

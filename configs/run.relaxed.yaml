@@ -1,0 +1,7 @@
+# Sensitivity run: the same 40 cases, same prompts and graders, but with higher context and output limits so that
+# limit effects (answers cut at 8,192 output tokens, agents out of the 16,384 window) can be separated from model
+# capability. A floor only raises a case's limit (M09/M10 keep their 40,960). The server's max_model_len is 40,960.
+# Reported as a separate run: it never replaces the standard-limits run.
+limits_floor:
+  context_tokens: 32768
+  max_output_tokens: 16384

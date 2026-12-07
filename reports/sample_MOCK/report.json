@@ -1,0 +1,1149 @@
+{
+  "generated_at": "2026-12-06T05:16:28.105+00:00",
+  "mock": true,
+  "banner": "MOCK DATA — produced by the mock endpoint on synthetic fixtures. NOT measured model performance.",
+  "run_id": "mock-pilot",
+  "model": {
+    "id": "mock-model",
+    "display_name": "MOCK endpoint (scripted)",
+    "hf_repo": null,
+    "revision": "mock",
+    "served_model_name": "mock-model",
+    "precision": {
+      "weights": "n/a",
+      "compute_dtype": "n/a",
+      "kv_cache_dtype": "n/a"
+    },
+    "serving": {
+      "engine": "mock",
+      "gpu": {
+        "type": "none",
+        "count": 0
+      }
+    },
+    "reasoning": {
+      "mode": "none",
+      "request_extra": {}
+    },
+    "sampling": {
+      "temperature": 0.0
+    }
+  },
+  "manifest": {
+    "name": "MOCK-fixtures-40",
+    "sha256": "0edd77fde410c207654a1113f04699f0359f34745d1deb2ef0be57c01a248c8b",
+    "freeze_status": "mock"
+  },
+  "complete": true,
+  "stop_reason": null,
+  "quality": {
+    "overall": {
+      "assigned": 40,
+      "pass": 18,
+      "fail_model": 10,
+      "timeout": 0,
+      "context_limit": 0,
+      "unsupported": 1,
+      "infra_failure": 1,
+      "pending_manual": 10,
+      "budget_cutoff": 0,
+      "not_run": 0
+    },
+    "by_category": {
+      "understanding": {
+        "assigned": 10,
+        "pass": 0,
+        "fail_model": 0,
+        "timeout": 0,
+        "context_limit": 0,
+        "unsupported": 0,
+        "infra_failure": 0,
+        "pending_manual": 10,
+        "budget_cutoff": 0,
+        "not_run": 0
+      },
+      "generation": {
+        "assigned": 10,
+        "pass": 6,
+        "fail_model": 4,
+        "timeout": 0,
+        "context_limit": 0,
+        "unsupported": 0,
+        "infra_failure": 0,
+        "pending_manual": 0,
+        "budget_cutoff": 0,
+        "not_run": 0
+      },
+      "maintenance": {
+        "assigned": 10,
+        "pass": 5,
+        "fail_model": 4,
+        "timeout": 0,
+        "context_limit": 0,
+        "unsupported": 1,
+        "infra_failure": 0,
+        "pending_manual": 0,
+        "budget_cutoff": 0,
+        "not_run": 0
+      },
+      "agentic": {
+        "assigned": 10,
+        "pass": 7,
+        "fail_model": 2,
+        "timeout": 0,
+        "context_limit": 0,
+        "unsupported": 0,
+        "infra_failure": 1,
+        "pending_manual": 0,
+        "budget_cutoff": 0,
+        "not_run": 0
+      }
+    },
+    "cases": [
+      {
+        "pilot_id": "U01",
+        "category": "understanding",
+        "subtask": "fixture_python",
+        "status": "pending_manual"
+      },
+      {
+        "pilot_id": "U02",
+        "category": "understanding",
+        "subtask": "fixture_python",
+        "status": "pending_manual"
+      },
+      {
+        "pilot_id": "U03",
+        "category": "understanding",
+        "subtask": "fixture_python",
+        "status": "pending_manual"
+      },
+      {
+        "pilot_id": "U04",
+        "category": "understanding",
+        "subtask": "fixture_python",
+        "status": "pending_manual"
+      },
+      {
+        "pilot_id": "U05",
+        "category": "understanding",
+        "subtask": "fixture_python",
+        "status": "pending_manual"
+      },
+      {
+        "pilot_id": "U06",
+        "category": "understanding",
+        "subtask": "fixture_python",
+        "status": "pending_manual"
+      },
+      {
+        "pilot_id": "U07",
+        "category": "understanding",
+        "subtask": "fixture_python",
+        "status": "pending_manual"
+      },
+      {
+        "pilot_id": "U08",
+        "category": "understanding",
+        "subtask": "fixture_python",
+        "status": "pending_manual"
+      },
+      {
+        "pilot_id": "U09",
+        "category": "understanding",
+        "subtask": "fixture_python",
+        "status": "pending_manual"
+      },
+      {
+        "pilot_id": "U10",
+        "category": "understanding",
+        "subtask": "fixture_python",
+        "status": "pending_manual"
+      },
+      {
+        "pilot_id": "G01",
+        "category": "generation",
+        "subtask": "fixture_python",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "G02",
+        "category": "generation",
+        "subtask": "fixture_python",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "G03",
+        "category": "generation",
+        "subtask": "fixture_python",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "G04",
+        "category": "generation",
+        "subtask": "fixture_python",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "G05",
+        "category": "generation",
+        "subtask": "fixture_python",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "G06",
+        "category": "generation",
+        "subtask": "fixture_python",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "G07",
+        "category": "generation",
+        "subtask": "fixture_python",
+        "status": "fail_model"
+      },
+      {
+        "pilot_id": "G08",
+        "category": "generation",
+        "subtask": "fixture_python",
+        "status": "fail_model"
+      },
+      {
+        "pilot_id": "G09",
+        "category": "generation",
+        "subtask": "fixture_python",
+        "status": "fail_model"
+      },
+      {
+        "pilot_id": "G10",
+        "category": "generation",
+        "subtask": "fixture_python",
+        "status": "fail_model"
+      },
+      {
+        "pilot_id": "M01",
+        "category": "maintenance",
+        "subtask": "code_smell",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "M02",
+        "category": "maintenance",
+        "subtask": "code_smell",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "M03",
+        "category": "maintenance",
+        "subtask": "code_smell",
+        "status": "fail_model"
+      },
+      {
+        "pilot_id": "M04",
+        "category": "maintenance",
+        "subtask": "code_smell",
+        "status": "fail_model"
+      },
+      {
+        "pilot_id": "M05",
+        "category": "maintenance",
+        "subtask": "fixture_agent",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "M06",
+        "category": "maintenance",
+        "subtask": "fixture_agent",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "M07",
+        "category": "maintenance",
+        "subtask": "fixture_agent",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "M08",
+        "category": "maintenance",
+        "subtask": "fixture_agent",
+        "status": "fail_model"
+      },
+      {
+        "pilot_id": "M09",
+        "category": "maintenance",
+        "subtask": "fixture_python",
+        "status": "unsupported"
+      },
+      {
+        "pilot_id": "M10",
+        "category": "maintenance",
+        "subtask": "fixture_agent",
+        "status": "fail_model"
+      },
+      {
+        "pilot_id": "A01",
+        "category": "agentic",
+        "subtask": "bfcl_multi_turn",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "A02",
+        "category": "agentic",
+        "subtask": "bfcl_multi_turn",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "A03",
+        "category": "agentic",
+        "subtask": "bfcl_multi_turn",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "A04",
+        "category": "agentic",
+        "subtask": "bfcl_multi_turn",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "A05",
+        "category": "agentic",
+        "subtask": "bfcl_multi_turn",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "A06",
+        "category": "agentic",
+        "subtask": "bfcl_multi_turn",
+        "status": "fail_model"
+      },
+      {
+        "pilot_id": "A07",
+        "category": "agentic",
+        "subtask": "bfcl_multi_turn",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "A08",
+        "category": "agentic",
+        "subtask": "bfcl_multi_turn",
+        "status": "fail_model"
+      },
+      {
+        "pilot_id": "A09",
+        "category": "agentic",
+        "subtask": "fixture_agent",
+        "status": "pass"
+      },
+      {
+        "pilot_id": "A10",
+        "category": "agentic",
+        "subtask": "fixture_python",
+        "status": "infra_failure"
+      }
+    ],
+    "pass_rate_assigned": 0.45
+  },
+  "cost": {
+    "session": {
+      "allocated_hours": 0.007226944444444445,
+      "vm_still_running": false,
+      "gpu_count": 1,
+      "gpu_hours": 0.007226944444444445,
+      "gpu_hourly_usd": 0.79,
+      "disk_hours": 0.007226944444444445,
+      "disk_basis": "assumed = VM allocation start",
+      "lines_usd": {
+        "gpu": 0.0057,
+        "storage": 0.0003,
+        "test_host": 0.0,
+        "transfer": 0.0,
+        "api_judge": 0.0
+      },
+      "gross_usd": 0.006,
+      "credits_applied_usd": 0.006,
+      "net_usd": 0.0,
+      "basis": "estimated from timeline x configured rates",
+      "placeholder_rates": [
+        "gpu",
+        "boot_disk",
+        "transfer",
+        "quote_checked_at"
+      ],
+      "idle_hours": 0.0,
+      "computed_at": "2026-12-06T05:16:28.104+00:00"
+    },
+    "model": {
+      "model": "mock-model",
+      "share": 1.0,
+      "model_specific_hours": 0.0072,
+      "shared_hours_total": 0.0,
+      "assigned_hours": 0.0072,
+      "assigned_gpu_hours": 0.0072,
+      "gross_usd": 0.006,
+      "credits_applied_usd": 0.006,
+      "net_usd": 0.0,
+      "rule": "model-specific hours to the model; shared hours split by model-hour share"
+    },
+    "allocation": {
+      "direct_by_case_usd": {
+        "A01": 1e-05,
+        "A02": 1e-05,
+        "A03": 2e-05,
+        "A04": 2e-05,
+        "A05": 1e-05,
+        "A06": 1e-05,
+        "A07": 1e-05,
+        "A08": 2e-05,
+        "A09": 5e-05,
+        "A10": 1e-05,
+        "G01": 0.00039,
+        "G02": 4e-05,
+        "G03": 4e-05,
+        "G04": 4e-05,
+        "G05": 4e-05,
+        "G06": 4e-05,
+        "G07": 4e-05,
+        "G08": 4e-05,
+        "G09": 4e-05,
+        "G10": 0.00441,
+        "M01": 0.0,
+        "M02": 0.0,
+        "M03": 0.0,
+        "M04": 0.0,
+        "M05": 5e-05,
+        "M06": 5e-05,
+        "M07": 6e-05,
+        "M08": 6e-05,
+        "M09": 0.0,
+        "M10": 5e-05,
+        "U01": 0.0,
+        "U02": 0.0,
+        "U03": 0.0,
+        "U04": 0.0,
+        "U05": 0.0,
+        "U06": 0.0,
+        "U07": 0.0,
+        "U08": 0.0,
+        "U09": 0.0,
+        "U10": 0.0
+      },
+      "total_direct_usd": 0.0056,
+      "overhead_usd": 0.0004,
+      "by_category": {
+        "agentic": {
+          "direct_usd": 0.00017292222222222223,
+          "wall_s": 0.788,
+          "cases": 10,
+          "passes": 7,
+          "overhead_usd": 1.2547729135066357e-05,
+          "total_usd": 0.00018546995135728858,
+          "cost_per_success_usd": 2.6495707336755513e-05
+        },
+        "generation": {
+          "direct_usd": 0.00509901111111111,
+          "wall_s": 23.236,
+          "cases": 10,
+          "passes": 6,
+          "overhead_usd": 0.00036999877434314957,
+          "total_usd": 0.00546900988545426,
+          "cost_per_success_usd": 0.00091150164757571
+        },
+        "maintenance": {
+          "direct_usd": 0.0002933972222222222,
+          "wall_s": 1.3370000000000002,
+          "cases": 10,
+          "passes": 5,
+          "overhead_usd": 2.128973839287274e-05,
+          "total_usd": 0.00031468696061509496,
+          "cost_per_success_usd": 6.293739212301899e-05
+        },
+        "understanding": {
+          "direct_usd": 2.8747222222222223e-05,
+          "wall_s": 0.131,
+          "cases": 10,
+          "passes": 0,
+          "overhead_usd": 2.0859803511341277e-06,
+          "total_usd": 3.083320257335635e-05,
+          "cost_per_success_usd": null
+        }
+      },
+      "passes": 18,
+      "cost_per_success_usd": 0.0003333333333333333,
+      "net_cost_per_success_usd": 0.0,
+      "overhead_rule": "overhead allocated to categories by share of case wall time"
+    },
+    "pricing_file": "/Users/robin/gpu-benchmarking/configs/pricing.nebius.yaml",
+    "billing_file": null
+  },
+  "time": {
+    "model_responses_h": 0.00018722222222222222,
+    "tools_h": 6.666666666666667e-06,
+    "builds_tests_h": 0.0,
+    "grading_h": 0.0068000000000000005,
+    "runner_overhead_in_cases_h": 7.722222222222223e-05,
+    "failed_or_retried_attempts_h": 9.44444444444513e-06,
+    "startup_h": 0.0,
+    "smoke_tests_h": 8.611111111111112e-06,
+    "idle_h": 0.0,
+    "scoring_window_h": 0.007183611111111111,
+    "assigned_allocated_h": 0.0072,
+    "unattributed_h": 0.00011027777777777772
+  },
+  "load_phases": [
+    {
+      "phase": "Weights download",
+      "hours": null,
+      "gpu_cost_usd": null
+    },
+    {
+      "phase": "vLLM start to endpoint ready (image start, weight load, KV-cache allocation, graph capture)",
+      "hours": 0.0,
+      "gpu_cost_usd": 0.0
+    },
+    {
+      "phase": "Smoke tests",
+      "hours": 8.611111111111112e-06,
+      "gpu_cost_usd": 6.802777777777778e-06
+    },
+    {
+      "phase": "Grader verification",
+      "hours": null,
+      "gpu_cost_usd": null
+    }
+  ],
+  "storage": {
+    "status": "unavailable",
+    "reason": "no storage snapshots recorded (cbench storage-snapshot)"
+  },
+  "vllm_load_log": "unavailable",
+  "latency": {
+    "ttft_s": {
+      "median": 0.0054,
+      "p95": 0.0094,
+      "n": 109
+    },
+    "request_latency_s": {
+      "median": 0.0055,
+      "p95": 0.0102,
+      "n": 112
+    },
+    "generation_tps": {
+      "median": 40000.0,
+      "n": 76
+    }
+  },
+  "per_category_wall": {
+    "understanding": {
+      "median_s": 0.014,
+      "p95_s": 0.015,
+      "n": 10,
+      "total_s": 0.131
+    },
+    "generation": {
+      "median_s": 0.171,
+      "p95_s": 20.075,
+      "n": 10,
+      "total_s": 23.236
+    },
+    "maintenance": {
+      "median_s": 0.1335,
+      "p95_s": 0.272,
+      "n": 10,
+      "total_s": 1.337
+    },
+    "agentic": {
+      "median_s": 0.063,
+      "p95_s": 0.248,
+      "n": 10,
+      "total_s": 0.754
+    }
+  },
+  "case_walls": {
+    "A01": {
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "status": "pass",
+      "wall_s": 0.045,
+      "model_s": 0.023
+    },
+    "A02": {
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "status": "pass",
+      "wall_s": 0.052,
+      "model_s": 0.041
+    },
+    "A03": {
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "status": "pass",
+      "wall_s": 0.075,
+      "model_s": 0.048
+    },
+    "A04": {
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "status": "pass",
+      "wall_s": 0.073,
+      "model_s": 0.065
+    },
+    "A05": {
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "status": "pass",
+      "wall_s": 0.053,
+      "model_s": 0.041
+    },
+    "A06": {
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "status": "fail_model",
+      "wall_s": 0.058,
+      "model_s": 0.048
+    },
+    "A07": {
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "status": "pass",
+      "wall_s": 0.068,
+      "model_s": 0.061
+    },
+    "A08": {
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "status": "fail_model",
+      "wall_s": 0.071,
+      "model_s": 0.057
+    },
+    "A09": {
+      "category": "agentic",
+      "subtask": "fixture_agent",
+      "status": "pass",
+      "wall_s": 0.248,
+      "model_s": 0.02
+    },
+    "A10": {
+      "category": "agentic",
+      "subtask": "fixture_python",
+      "status": "infra_failure",
+      "wall_s": 0.045,
+      "model_s": 0.005
+    },
+    "G01": {
+      "category": "generation",
+      "subtask": "fixture_python",
+      "status": "pass",
+      "wall_s": 1.796,
+      "model_s": 0.005
+    },
+    "G02": {
+      "category": "generation",
+      "subtask": "fixture_python",
+      "status": "pass",
+      "wall_s": 0.177,
+      "model_s": 0.009
+    },
+    "G03": {
+      "category": "generation",
+      "subtask": "fixture_python",
+      "status": "pass",
+      "wall_s": 0.171,
+      "model_s": 0.006
+    },
+    "G04": {
+      "category": "generation",
+      "subtask": "fixture_python",
+      "status": "pass",
+      "wall_s": 0.169,
+      "model_s": 0.006
+    },
+    "G05": {
+      "category": "generation",
+      "subtask": "fixture_python",
+      "status": "pass",
+      "wall_s": 0.177,
+      "model_s": 0.006
+    },
+    "G06": {
+      "category": "generation",
+      "subtask": "fixture_python",
+      "status": "pass",
+      "wall_s": 0.171,
+      "model_s": 0.006
+    },
+    "G07": {
+      "category": "generation",
+      "subtask": "fixture_python",
+      "status": "fail_model",
+      "wall_s": 0.169,
+      "model_s": 0.006
+    },
+    "G08": {
+      "category": "generation",
+      "subtask": "fixture_python",
+      "status": "fail_model",
+      "wall_s": 0.161,
+      "model_s": 0.005
+    },
+    "G09": {
+      "category": "generation",
+      "subtask": "fixture_python",
+      "status": "fail_model",
+      "wall_s": 0.17,
+      "model_s": 0.006
+    },
+    "G10": {
+      "category": "generation",
+      "subtask": "fixture_python",
+      "status": "fail_model",
+      "wall_s": 20.075,
+      "model_s": 0.01
+    },
+    "M01": {
+      "category": "maintenance",
+      "subtask": "code_smell",
+      "status": "pass",
+      "wall_s": 0.021,
+      "model_s": 0.015
+    },
+    "M02": {
+      "category": "maintenance",
+      "subtask": "code_smell",
+      "status": "pass",
+      "wall_s": 0.012,
+      "model_s": 0.006
+    },
+    "M03": {
+      "category": "maintenance",
+      "subtask": "code_smell",
+      "status": "fail_model",
+      "wall_s": 0.011,
+      "model_s": 0.005
+    },
+    "M04": {
+      "category": "maintenance",
+      "subtask": "code_smell",
+      "status": "fail_model",
+      "wall_s": 0.015,
+      "model_s": 0.005
+    },
+    "M05": {
+      "category": "maintenance",
+      "subtask": "fixture_agent",
+      "status": "pass",
+      "wall_s": 0.246,
+      "model_s": 0.021
+    },
+    "M06": {
+      "category": "maintenance",
+      "subtask": "fixture_agent",
+      "status": "pass",
+      "wall_s": 0.249,
+      "model_s": 0.027
+    },
+    "M07": {
+      "category": "maintenance",
+      "subtask": "fixture_agent",
+      "status": "pass",
+      "wall_s": 0.272,
+      "model_s": 0.022
+    },
+    "M08": {
+      "category": "maintenance",
+      "subtask": "fixture_agent",
+      "status": "fail_model",
+      "wall_s": 0.257,
+      "model_s": 0.022
+    },
+    "M09": {
+      "category": "maintenance",
+      "subtask": "fixture_python",
+      "status": "unsupported",
+      "wall_s": 0.005,
+      "model_s": 0
+    },
+    "M10": {
+      "category": "maintenance",
+      "subtask": "fixture_agent",
+      "status": "fail_model",
+      "wall_s": 0.249,
+      "model_s": 0.016
+    },
+    "U01": {
+      "category": "understanding",
+      "subtask": "fixture_python",
+      "status": "pending_manual",
+      "wall_s": 0.014,
+      "model_s": 0.005
+    },
+    "U02": {
+      "category": "understanding",
+      "subtask": "fixture_python",
+      "status": "pending_manual",
+      "wall_s": 0.014,
+      "model_s": 0.005
+    },
+    "U03": {
+      "category": "understanding",
+      "subtask": "fixture_python",
+      "status": "pending_manual",
+      "wall_s": 0.012,
+      "model_s": 0.005
+    },
+    "U04": {
+      "category": "understanding",
+      "subtask": "fixture_python",
+      "status": "pending_manual",
+      "wall_s": 0.014,
+      "model_s": 0.008
+    },
+    "U05": {
+      "category": "understanding",
+      "subtask": "fixture_python",
+      "status": "pending_manual",
+      "wall_s": 0.011,
+      "model_s": 0.005
+    },
+    "U06": {
+      "category": "understanding",
+      "subtask": "fixture_python",
+      "status": "pending_manual",
+      "wall_s": 0.015,
+      "model_s": 0.009
+    },
+    "U07": {
+      "category": "understanding",
+      "subtask": "fixture_python",
+      "status": "pending_manual",
+      "wall_s": 0.011,
+      "model_s": 0.005
+    },
+    "U08": {
+      "category": "understanding",
+      "subtask": "fixture_python",
+      "status": "pending_manual",
+      "wall_s": 0.015,
+      "model_s": 0.009
+    },
+    "U09": {
+      "category": "understanding",
+      "subtask": "fixture_python",
+      "status": "pending_manual",
+      "wall_s": 0.011,
+      "model_s": 0.005
+    },
+    "U10": {
+      "category": "understanding",
+      "subtask": "fixture_python",
+      "status": "pending_manual",
+      "wall_s": 0.014,
+      "model_s": 0.005
+    }
+  },
+  "slowest_cases": [
+    {
+      "pilot_id": "G10",
+      "wall_s": 20.075,
+      "status": "fail_model",
+      "explanation": "1 model calls (0.0 s); 8 output tokens; grading 20.1 s; ended by final_answer; grader: timeout"
+    },
+    {
+      "pilot_id": "G01",
+      "wall_s": 1.796,
+      "status": "pass",
+      "explanation": "1 model calls (0.0 s); 11 output tokens; grading 1.8 s; ended by final_answer; grader: hidden tests passed"
+    },
+    {
+      "pilot_id": "M07",
+      "wall_s": 0.272,
+      "status": "pass",
+      "explanation": "4 model calls (0.0 s); 24 output tokens; 3 tool calls (0.0 s tools, 0.0 s build/test); grading 0.2 s; ended by final_answer; grader: hidden tests passed"
+    },
+    {
+      "pilot_id": "M08",
+      "wall_s": 0.257,
+      "status": "fail_model",
+      "explanation": "4 model calls (0.0 s); 21 output tokens; 3 tool calls (0.0 s tools, 0.0 s build/test); grading 0.2 s; ended by final_answer; grader: hidden tests failed"
+    },
+    {
+      "pilot_id": "M06",
+      "wall_s": 0.249,
+      "status": "pass",
+      "explanation": "4 model calls (0.0 s); 24 output tokens; 3 tool calls (0.0 s tools, 0.0 s build/test); grading 0.2 s; ended by final_answer; grader: hidden tests passed"
+    }
+  ],
+  "most_expensive_cases": [
+    {
+      "pilot_id": "G10",
+      "direct_usd": 0.0044,
+      "status": "fail_model",
+      "explanation": "1 model calls (0.0 s); 8 output tokens; grading 20.1 s; ended by final_answer; grader: timeout"
+    },
+    {
+      "pilot_id": "G01",
+      "direct_usd": 0.0004,
+      "status": "pass",
+      "explanation": "1 model calls (0.0 s); 11 output tokens; grading 1.8 s; ended by final_answer; grader: hidden tests passed"
+    },
+    {
+      "pilot_id": "M07",
+      "direct_usd": 0.0001,
+      "status": "pass",
+      "explanation": "4 model calls (0.0 s); 24 output tokens; 3 tool calls (0.0 s tools, 0.0 s build/test); grading 0.2 s; ended by final_answer; grader: hidden tests passed"
+    },
+    {
+      "pilot_id": "M08",
+      "direct_usd": 0.0001,
+      "status": "fail_model",
+      "explanation": "4 model calls (0.0 s); 21 output tokens; 3 tool calls (0.0 s tools, 0.0 s build/test); grading 0.2 s; ended by final_answer; grader: hidden tests failed"
+    },
+    {
+      "pilot_id": "A09",
+      "direct_usd": 0.0001,
+      "status": "pass",
+      "explanation": "4 model calls (0.0 s); 27 output tokens; 3 tool calls (0.0 s tools, 0.0 s build/test); grading 0.2 s; ended by wrap_up_turns; grader: hidden tests passed"
+    }
+  ],
+  "examples": {
+    "reasoning_or_answer_errors": [
+      {
+        "pilot_id": "A06",
+        "why": "multi_turn:instance_state_mismatch",
+        "answer_excerpt": ""
+      },
+      {
+        "pilot_id": "A08",
+        "why": "multi_turn:instance_state_mismatch",
+        "answer_excerpt": ""
+      },
+      {
+        "pilot_id": "G07",
+        "why": "hidden tests failed",
+        "answer_excerpt": "```python def add(a, b):     return a - b ```"
+      },
+      {
+        "pilot_id": "G08",
+        "why": "hidden tests failed",
+        "answer_excerpt": "```python def add(a, b):     return a - b ```"
+      }
+    ],
+    "test_failures": [
+      {
+        "pilot_id": "G07",
+        "tests": "0/1",
+        "why": "hidden tests failed"
+      },
+      {
+        "pilot_id": "G08",
+        "tests": "0/1",
+        "why": "hidden tests failed"
+      },
+      {
+        "pilot_id": "G09",
+        "tests": "0/1",
+        "why": "hidden tests failed"
+      },
+      {
+        "pilot_id": "G10",
+        "tests": "0/1",
+        "why": "timeout"
+      }
+    ],
+    "timeouts_limits_loops": [
+      {
+        "pilot_id": "M10",
+        "termination": "loop_detected",
+        "status": "fail_model"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": {
+      "partial_sum": 28874,
+      "cases_reporting": 38
+    },
+    "completion_tokens": {
+      "partial_sum": 1077,
+      "cases_reporting": 38
+    },
+    "reasoning_tokens": "unavailable",
+    "cached_prompt_tokens": "unavailable",
+    "model_calls": 110,
+    "tool_calls": 69,
+    "tool_errors": 0,
+    "invalid_tool_calls": 0,
+    "file_edits": 5,
+    "builds_or_test_runs": 0,
+    "agent_turns": 110,
+    "length_truncations": 0,
+    "infra_retries": 3,
+    "reasoning_tokens_note": "no reasoning output observed"
+  },
+  "gpu": {
+    "status": "unavailable",
+    "reason": "no GPU samples recorded"
+  },
+  "telemetry_status": [
+    {
+      "gpu_telemetry": "unavailable",
+      "reason": "nvidia-smi not found on this host"
+    },
+    {
+      "vllm_metrics": "sampling",
+      "interval_s": 1,
+      "missing_metrics": [
+        "queue_time_sum",
+        "queue_time_count",
+        "ttft_sum",
+        "ttft_count",
+        "gen_tokens",
+        "prompt_tokens"
+      ]
+    }
+  ],
+  "caching": {
+    "prefix_cache_hits": 9625.0,
+    "prefix_cache_queries": 28874.0,
+    "prefix_cache_hit_rate": 0.3333
+  },
+  "budget": {
+    "pilot_target_usd": 20.0,
+    "gross_spent_usd": 0.006,
+    "remaining_target_usd": 19.994,
+    "credits_balance_usd": 25.0
+  },
+  "pending_manual": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U09",
+    "U10"
+  ],
+  "provisional_manual": [
+    {
+      "pilot_id": "U01",
+      "kind": "rubric (keywords, rubric approved)",
+      "score": 1.0,
+      "provisional_pass": true
+    },
+    {
+      "pilot_id": "U02",
+      "kind": "rubric (keywords, rubric approved)",
+      "score": 1.0,
+      "provisional_pass": true
+    },
+    {
+      "pilot_id": "U03",
+      "kind": "rubric (keywords, rubric approved)",
+      "score": 0.0,
+      "provisional_pass": false
+    },
+    {
+      "pilot_id": "U04",
+      "kind": "rubric (keywords, rubric approved)",
+      "score": 1.0,
+      "provisional_pass": true
+    },
+    {
+      "pilot_id": "U05",
+      "kind": "rubric (keywords, rubric approved)",
+      "score": 1.0,
+      "provisional_pass": true
+    },
+    {
+      "pilot_id": "U06",
+      "kind": "rubric (keywords, rubric approved)",
+      "score": 0.0,
+      "provisional_pass": false
+    },
+    {
+      "pilot_id": "U07",
+      "kind": "rubric (keywords, rubric approved)",
+      "score": 1.0,
+      "provisional_pass": true
+    },
+    {
+      "pilot_id": "U08",
+      "kind": "rubric (keywords, rubric approved)",
+      "score": 1.0,
+      "provisional_pass": true
+    },
+    {
+      "pilot_id": "U09",
+      "kind": "rubric (keywords, rubric approved)",
+      "score": 0.0,
+      "provisional_pass": false
+    },
+    {
+      "pilot_id": "U10",
+      "kind": "rubric (keywords, rubric approved)",
+      "score": 1.0,
+      "provisional_pass": true
+    }
+  ],
+  "projection_432": {
+    "method": "Measured per-case wall time (all attempts) by category × main-benchmark case counts, concurrency 1, plus idle fraction and one startup. Disk is charged for the same hours.",
+    "by_category": {
+      "understanding": {
+        "cases": 150,
+        "hours": {
+          "low": 0.0005458333333333334,
+          "base": 0.0005458333333333334,
+          "high": 0.0007095833333333333
+        }
+      },
+      "generation": {
+        "cases": 154,
+        "hours": {
+          "low": 0.007315000000000001,
+          "base": 0.09939844444444443,
+          "high": 0.47908116666666667
+        }
+      },
+      "maintenance": {
+        "cases": 98,
+        "hours": {
+          "low": 0.0036341666666666666,
+          "base": 0.003639611111111111,
+          "high": 0.005522027777777778
+        }
+      },
+      "agentic": {
+        "cases": 30,
+        "hours": {
+          "low": 0.0005250000000000001,
+          "base": 0.0006566666666666667,
+          "high": 0.0013616666666666664
+        }
+      }
+    },
+    "total_hours": {
+      "low": 0.2623806,
+      "base": 0.5125798,
+      "high": 1.309675611111111
+    },
+    "total_cost_usd": {
+      "low": 0.21791966819178085,
+      "base": 0.42572209964383567,
+      "high": 1.087748387694064
+    },
+    "rate_usd_per_gpu_hour": 0.79,
+    "gpu_count": 1,
+    "concurrency": 1,
+    "limitations": [
+      "Workload source: MOCK (not measured) (run mock-pilot).",
+      "Pilot has 10 cases per category; per-case means carry wide uncertainty, bracketed as low/base/high.",
+      "Main-benchmark dataset breakdown is unknown, so each category scales by the pilot's category mix.",
+      "66 fresh cases have no pilot proxy beyond their category mean.",
+      "Agentic: translation share low/base/high = 0.0/0.2/0.5 (assumption).",
+      "Startup 0.4 h and idle fraction 0.08 (base) are assumptions.",
+      "GPU rate 0.79/h is a PLACEHOLDER until the live Nebius quote is entered."
+    ],
+    "workload_source": "MOCK (not measured)"
+  }
+}

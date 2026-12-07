@@ -1,0 +1,539 @@
+{
+  "generated_at": "2026-12-07T03:26:18.800+00:00",
+  "manifest": {
+    "path": "manifest/pilot_manifest.frozen.json",
+    "freeze_status": "final",
+    "sha256": "bc53fa0eb682919c37f6d1c8d22454005862118d5b34caf4228da064423c8db9",
+    "open_items": []
+  },
+  "mock_run": "mock-pilot",
+  "cases": [
+    {
+      "pilot_id": "U01",
+      "category": "understanding",
+      "dataset": "swe_qa_pro",
+      "grader": "rubric_v1",
+      "mock_tested": "yes (grader rubric_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: pass, qwen3.5-9b: pass, qwen3.5-9b: pending_manual"
+    },
+    {
+      "pilot_id": "U02",
+      "category": "understanding",
+      "dataset": "swe_qa_pro",
+      "grader": "rubric_v1",
+      "mock_tested": "yes (grader rubric_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass, qwen3.5-9b: pending_manual"
+    },
+    {
+      "pilot_id": "U03",
+      "category": "understanding",
+      "dataset": "swe_qa_pro",
+      "grader": "rubric_v1",
+      "mock_tested": "yes (grader rubric_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: fail_model, qwen3.5-9b: pass, qwen3.5-9b: pending_manual"
+    },
+    {
+      "pilot_id": "U04",
+      "category": "understanding",
+      "dataset": "swe_qa_pro",
+      "grader": "rubric_v1",
+      "mock_tested": "yes (grader rubric_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass, qwen3.5-9b: pending_manual"
+    },
+    {
+      "pilot_id": "U05",
+      "category": "understanding",
+      "dataset": "lca_cmg",
+      "grader": "rubric_v1",
+      "mock_tested": "yes (grader rubric_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass, qwen3.5-9b: pending_manual"
+    },
+    {
+      "pilot_id": "U06",
+      "category": "understanding",
+      "dataset": "lca_cmg",
+      "grader": "rubric_v1",
+      "mock_tested": "yes (grader rubric_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass, qwen3.5-9b: pending_manual"
+    },
+    {
+      "pilot_id": "U07",
+      "category": "understanding",
+      "dataset": "lca_cmg",
+      "grader": "rubric_v1",
+      "mock_tested": "yes (grader rubric_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass, qwen3.5-9b: pending_manual"
+    },
+    {
+      "pilot_id": "U08",
+      "category": "understanding",
+      "dataset": "lca_modsum",
+      "grader": "rubric_v1",
+      "mock_tested": "yes (grader rubric_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: pending_manual"
+    },
+    {
+      "pilot_id": "U09",
+      "category": "understanding",
+      "dataset": "lca_modsum",
+      "grader": "rubric_v1",
+      "mock_tested": "yes (grader rubric_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: context_limit, qwen3.5-9b: context_limit, qwen3.5-9b: context_limit, qwen3.5-9b: context_limit"
+    },
+    {
+      "pilot_id": "U10",
+      "category": "understanding",
+      "dataset": "lca_modsum",
+      "grader": "rubric_v1",
+      "mock_tested": "yes (grader rubric_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: context_limit, qwen3.5-9b: context_limit, qwen3.5-9b: fail_model, qwen3.5-9b: pending_manual"
+    },
+    {
+      "pilot_id": "G01",
+      "category": "generation",
+      "dataset": "bigcodebench",
+      "grader": "bigcodebench_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "G02",
+      "category": "generation",
+      "dataset": "bigcodebench",
+      "grader": "bigcodebench_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "G03",
+      "category": "generation",
+      "dataset": "bigcodebench",
+      "grader": "bigcodebench_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "G04",
+      "category": "generation",
+      "dataset": "safim",
+      "grader": "safim_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "G05",
+      "category": "generation",
+      "dataset": "safim",
+      "grader": "safim_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "G06",
+      "category": "generation",
+      "dataset": "safim",
+      "grader": "safim_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "G07",
+      "category": "generation",
+      "dataset": "safim",
+      "grader": "safim_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "G08",
+      "category": "generation",
+      "dataset": "safim",
+      "grader": "safim_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "G09",
+      "category": "generation",
+      "dataset": "gitchameleon",
+      "grader": "gitchameleon_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "G10",
+      "category": "generation",
+      "dataset": "gitchameleon",
+      "grader": "gitchameleon_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "M01",
+      "category": "maintenance",
+      "dataset": "mlcq",
+      "grader": "mlcq_v1",
+      "mock_tested": "yes (grader mlcq_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: fail_model, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "M02",
+      "category": "maintenance",
+      "dataset": "mlcq",
+      "grader": "mlcq_v1",
+      "mock_tested": "yes (grader mlcq_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "M03",
+      "category": "maintenance",
+      "dataset": "mlcq",
+      "grader": "mlcq_v1",
+      "mock_tested": "yes (grader mlcq_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "M04",
+      "category": "maintenance",
+      "dataset": "mlcq",
+      "grader": "mlcq_v1",
+      "mock_tested": "yes (grader mlcq_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "M05",
+      "category": "maintenance",
+      "dataset": "swe_prbench",
+      "grader": "prbench_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "M06",
+      "category": "maintenance",
+      "dataset": "swe_prbench",
+      "grader": "prbench_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "automatic part only — final grade is human [arm64]",
+      "verification_status": "auto_part_verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "M07",
+      "category": "maintenance",
+      "dataset": "swe_polybench",
+      "grader": "polybench_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [x86_64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "M08",
+      "category": "maintenance",
+      "dataset": "swe_polybench",
+      "grader": "polybench_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [x86_64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "M09",
+      "category": "maintenance",
+      "dataset": "swt_bench",
+      "grader": "swtbench_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [x86_64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "M10",
+      "category": "maintenance",
+      "dataset": "swt_bench",
+      "grader": "swtbench_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [x86_64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "A01",
+      "category": "agentic",
+      "dataset": "bfcl",
+      "grader": "bfcl_v1",
+      "mock_tested": "yes (grader bfcl_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "A02",
+      "category": "agentic",
+      "dataset": "bfcl",
+      "grader": "bfcl_v1",
+      "mock_tested": "yes (grader bfcl_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: pass, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "A03",
+      "category": "agentic",
+      "dataset": "bfcl",
+      "grader": "bfcl_v1",
+      "mock_tested": "yes (grader bfcl_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "A04",
+      "category": "agentic",
+      "dataset": "bfcl",
+      "grader": "bfcl_v1",
+      "mock_tested": "yes (grader bfcl_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "A05",
+      "category": "agentic",
+      "dataset": "bfcl",
+      "grader": "bfcl_v1",
+      "mock_tested": "yes (grader bfcl_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "A06",
+      "category": "agentic",
+      "dataset": "bfcl",
+      "grader": "bfcl_v1",
+      "mock_tested": "yes (grader bfcl_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "A07",
+      "category": "agentic",
+      "dataset": "bfcl",
+      "grader": "bfcl_v1",
+      "mock_tested": "yes (grader bfcl_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: pass, qwen3.5-9b: pass, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "A08",
+      "category": "agentic",
+      "dataset": "bfcl",
+      "grader": "bfcl_v1",
+      "mock_tested": "yes (grader bfcl_v1 on synthetic input)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "yes [arm64]",
+      "verification_status": "verified",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: pass"
+    },
+    {
+      "pilot_id": "A09",
+      "category": "agentic",
+      "dataset": "repotransbench",
+      "grader": "repotrans_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "partial — negative check only (no reference exists) [arm64]",
+      "verification_status": "negative_only",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: context_limit, qwen3.5-9b: fail_model"
+    },
+    {
+      "pilot_id": "A10",
+      "category": "agentic",
+      "dataset": "repotransbench",
+      "grader": "repotrans_v1",
+      "mock_tested": "pipeline only (runner/agent/store on synthetic case; this grader not in the mock set)",
+      "dataset_resolved": "yes",
+      "reference_grader_verified": "partial — negative check only (no reference exists) [arm64]",
+      "verification_status": "negative_only",
+      "real_gpu_run": "devstral-small-2: fail_model, qwen3.5-9b: fail_model, qwen3.5-9b: fail_model"
+    }
+  ],
+  "blockers": [
+    {
+      "pilot_id": "A10",
+      "severity": "decision",
+      "code": "sort_order_ambiguity",
+      "message": "Codepoint order (Python sorted / LC_ALL=C ls) gives 'AndrewRPorter_yahoo-historical' at position 1; case-insensitive alphabetical order gives 'aadhithya_rajiniPP'. Using codepoint order.",
+      "proposed_action": "Confirm codepoint order or switch to case-insensitive order before freezing."
+    }
+  ],
+  "disk": {
+    "items": [
+      {
+        "item": "weights Qwen3.5-9B",
+        "gb": 19.3,
+        "basis": "HF file sizes at pinned revision"
+      },
+      {
+        "item": "weights Devstral Small 2 (24B Instruct 2512)",
+        "gb": 25.8,
+        "basis": "HF file sizes at pinned revision"
+      },
+      {
+        "item": "vLLM image (v0.34.0, amd64)",
+        "gb": 20.0,
+        "basis": "assumption: CUDA vLLM images are 8-10 GB compressed, ~20 GB on disk (registry manifest not readable from the Mac)"
+      },
+      {
+        "item": "grader images: gcc, maven, BigCodeBench, 2x GitChameleon, python",
+        "gb": 8.0,
+        "basis": "measured on the Mac (arm64 sizes: 1.9+0.8+0.8+2.0+2.0+0.4 GB); x86 similar"
+      },
+      {
+        "item": "SWE-PolyBench (2) + SWT-bench (2): base/env/instance images and build cache",
+        "gb": 25.0,
+        "basis": "assumption: local builds, 4-8 GB each plus shared layers; the most uncertain line"
+      },
+      {
+        "item": "main Python env incl. torch + CUDA libs (bfcl-eval -> sentence-transformers -> torch)",
+        "gb": 8.0,
+        "basis": "assumption: Mac env is 1.2 GB but Linux locks add torch 2.15 + ~15 nvidia-* packages"
+      },
+      {
+        "item": "harness venvs (SWE-PolyBench, swt-bench) + checkouts + pip/uv cache",
+        "gb": 8.0,
+        "basis": "assumption"
+      },
+      {
+        "item": "datasets + repos (re-downloaded on VM)",
+        "gb": 1.7,
+        "basis": "measured on the Mac (du data/hf_cache, raw, repos)"
+      },
+      {
+        "item": "Maven repo, results, workspaces, telemetry",
+        "gb": 5.0,
+        "basis": "assumption"
+      },
+      {
+        "item": "OS image + Docker/NVIDIA stack",
+        "gb": 25.0,
+        "basis": "assumption for the Ubuntu 24.04 NVIDIA GPU image"
+      },
+      {
+        "item": "Docker layer extraction / pull temporary space",
+        "gb": 10.0,
+        "basis": "assumption"
+      }
+    ],
+    "total_gb": 155.8,
+    "recommended_gib": 250,
+    "note": "Recommended size keeps ≥40% headroom (Docker layer extraction needs temporary space)."
+  },
+  "pricing_placeholders": [],
+  "qwen_launch": [
+    "[Mac] ssh -L 8000:127.0.0.1:8000 ubuntu@<VM_IP>          # tunnel for monitoring only",
+    "[VM]  cd ~/gpu-benchmarking && tmux new -s pilot",
+    "[VM]  ops/scripts/serve_model.sh configs/models/qwen3.5-9b.yaml --check     # prints the docker command, verifies digest",
+    "[VM]  ops/scripts/serve_model.sh configs/models/qwen3.5-9b.yaml             # starts vLLM on 127.0.0.1:8000",
+    "[VM]  .venv/bin/cbench smoke --model qwen3.5-9b",
+    "[VM]  ops/scripts/run_pilot.sh qwen3.5-9b                                 # scored run, resumable"
+  ],
+  "docker_local": true,
+  "summary": {
+    "mock_tested": 22,
+    "dataset_resolved": 40,
+    "reference_grader_verified": 26,
+    "real_gpu_run": 40
+  }
+}

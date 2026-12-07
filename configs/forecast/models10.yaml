@@ -1,0 +1,92 @@
+# 10-model forecast inputs. Every material number has a source or is labelled an assumption.
+# speed_vs_pilot: wall-time multiplier for MODEL-RESPONSE time relative to the measured
+#   Qwen3.5-9B pilot (>1 = slower). It folds in decode throughput on the planned hardware,
+#   precision and concurrency 1. Tool/test/grading time is reused unchanged (workload property).
+# output_vs_pilot: output-length multiplier vs Qwen thinking mode (instruct models write less).
+# evidence: measured | vendor-claim | analogy | assumption
+rates:
+  nebius_h100_usd_per_gpu_hour: {from_pricing_file: configs/pricing.nebius.yaml}
+  nebius_b300_usd_per_gpu_hour: {value: null, status: missing, formula_symbol: R_NEB_B300}
+  aifarm_h100_internal_usd_per_gpu_hour: {value: null, status: missing_internal_rate, formula_symbol: R_AIF_H100}
+  aifarm_b300_internal_usd_per_gpu_hour: {value: null, status: missing_internal_rate, formula_symbol: R_AIF_B300}
+models:
+  - name: Granite 4.2 8B
+    checkpoint: UNRESOLVED
+    site: AI Farm
+    hardware: {gpu: H100, count: 1}
+    precision: bf16 (assumed)
+    memory_fit: likely (8B BF16 ~16 GB) — unconfirmed
+    speed_vs_pilot: {low: 0.8, base: 0.9, high: 1.1, evidence: analogy, note: "similar size to the 9B pilot"}
+    output_vs_pilot: {low: 0.5, base: 0.7, high: 1.0, evidence: assumption}
+  - name: Mellum 2.1 Thinking
+    checkpoint: UNRESOLVED
+    site: AI Farm
+    hardware: {gpu: H100, count: 1}
+    precision: unknown
+    memory_fit: unconfirmed (size not verified)
+    speed_vs_pilot: {low: 0.8, base: 1.0, high: 1.5, evidence: assumption}
+    output_vs_pilot: {low: 0.8, base: 1.0, high: 1.3, evidence: assumption, note: "thinking model, like the pilot"}
+  - name: Devstral Small 2
+    checkpoint: mistralai/Devstral-Small-2-24B-Instruct-2512@d9ff3a2e
+    site: AI Farm
+    hardware: {gpu: H100, count: 1}
+    precision: fp8 weights (checkpoint-native)
+    memory_fit: confirmed by size (25.8 GB FP8 on 80 GB); replace with pilot measurement if Devstral runs
+    speed_vs_pilot: {low: 1.3, base: 1.6, high: 2.0, evidence: analogy, note: "24B FP8 vs 9B BF16 decode on one H100"}
+    output_vs_pilot: {low: 0.4, base: 0.6, high: 0.8, evidence: assumption, note: "instruct model, no thinking trace"}
+  - name: Llama 3.3 70B
+    checkpoint: meta-llama/Llama-3.3-70B-Instruct (revision to pin; gated licence)
+    site: AI Farm
+    hardware: {gpu: H100, count: 4}
+    precision: bf16 TP=4 (assumed)
+    memory_fit: likely (141 GB BF16 on 320 GB) — unconfirmed
+    speed_vs_pilot: {low: 1.5, base: 2.0, high: 3.0, evidence: analogy}
+    output_vs_pilot: {low: 0.4, base: 0.6, high: 0.8, evidence: assumption}
+  - name: Mistral Large 4
+    checkpoint: UNRESOLVED
+    site: AI Farm
+    hardware: {gpu: B300, count: 8}
+    precision: unknown
+    memory_fit: unconfirmed
+    speed_vs_pilot: {low: 1.0, base: 1.8, high: 3.0, evidence: assumption, note: "hardware evidence weak: provisional range"}
+    output_vs_pilot: {low: 0.4, base: 0.7, high: 1.0, evidence: assumption}
+  - name: Amazon Ergo
+    checkpoint: UNRESOLVED
+    site: AI Farm
+    hardware: {gpu: B300, count: 8}
+    precision: unknown
+    memory_fit: unconfirmed
+    speed_vs_pilot: {low: 1.0, base: 1.8, high: 3.0, evidence: assumption, note: "hardware evidence weak: provisional range"}
+    output_vs_pilot: {low: 0.5, base: 0.8, high: 1.2, evidence: assumption}
+  - name: Qwen3.5-9B
+    checkpoint: Qwen/Qwen3.5-9B@c2022362
+    site: Nebius
+    hardware: {gpu: H100, count: 1}
+    precision: bf16
+    memory_fit: confirmed by size (19.3 GB); pilot measurement replaces priors
+    speed_vs_pilot: {low: 1.0, base: 1.0, high: 1.0, evidence: measured}
+    output_vs_pilot: {low: 1.0, base: 1.0, high: 1.0, evidence: measured}
+  - name: Qwen3-Coder-30B-A3B-Instruct
+    checkpoint: Qwen/Qwen3-Coder-30B-A3B-Instruct (revision to pin)
+    site: Nebius
+    hardware: {gpu: H100, count: 1}
+    precision: bf16 (≈61 GB) or fp8 — choose; bf16 leaves limited KV-cache room
+    memory_fit: unconfirmed at bf16 with 40K context
+    speed_vs_pilot: {low: 0.6, base: 0.8, high: 1.2, evidence: analogy, note: "MoE with ~3B active params"}
+    output_vs_pilot: {low: 0.4, base: 0.6, high: 0.8, evidence: assumption}
+  - name: GLM-5.3
+    checkpoint: UNRESOLVED
+    site: Nebius
+    hardware: {gpu: B300, count: 8}
+    precision: unknown
+    memory_fit: unconfirmed
+    speed_vs_pilot: {low: 1.0, base: 2.0, high: 3.5, evidence: assumption, note: "hardware evidence weak: provisional range"}
+    output_vs_pilot: {low: 0.8, base: 1.0, high: 1.4, evidence: assumption}
+  - name: Kimi K3.1 Pro
+    checkpoint: UNRESOLVED
+    site: Nebius
+    hardware: {gpu: B300, count: 8}
+    precision: unknown
+    memory_fit: unconfirmed
+    speed_vs_pilot: {low: 1.0, base: 2.0, high: 3.5, evidence: assumption, note: "hardware evidence weak: provisional range"}
+    output_vs_pilot: {low: 0.8, base: 1.0, high: 1.4, evidence: assumption}

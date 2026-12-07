@@ -1,0 +1,51 @@
+# IBM Granite 4.2 8B (thinking model). Values from the model card at the pinned revision, read 2026-12-06:
+#   https://huggingface.co/ibm-granite/granite-4.2-8b   (Apache-2.0, not gated)
+# Re-verify every flag on the VM with: ops/scripts/serve_model.sh configs/models/granite-4.2-8b.yaml --check
+# The card's reasoning parser is a plugin file shipped in the model repo (granite_thinking_parser.py, needs vLLM >= 0.20).
+# If it fails to import on vLLM 0.34.0, the card says the built-in `nemotron_v3` parser also works: change
+# --reasoning-parser below (and note it in the run's records).
+id: granite-4.2-8b
+display_name: IBM Granite 4.2 8B
+hf_repo: ibm-granite/granite-4.2-8b
+revision: a7042144125ce5ae64f89610e8289647fc000b9a
+tokenizer: {hf_repo: ibm-granite/granite-4.2-8b, revision: a7042144125ce5ae64f89610e8289647fc000b9a}
+served_model_name: granite-4.2-8b
+license: apache-2.0
+weights:
+  stored_format: safetensors (4 shards)
+  stored_dtype: BF16                   # HF metadata: 8,791,592,960 BF16 params
+  download_bytes: 17593025016          # whole repo at the pinned revision
+  allow_patterns: ["*.json", "*.safetensors", "*.txt", "*.jinja", "*.py"]
+precision:
+  weights: bf16
+  compute_dtype: bf16                  # --dtype bfloat16
+  kv_cache_dtype: auto (= bf16)        # verify in the server log line "KV cache dtype"
+serving:
+  engine: vllm
+  image: vllm/vllm-openai:v0.34.0
+  image_index_digest: sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+  image_amd64_digest: sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484
+  gpu: {type: H100-80GB, count: 1}
+  max_model_len: 131072                # the model's native context; per-case limits are enforced client-side
+  args:
+    - --dtype=bfloat16
+    - --kv-cache-dtype=auto
+    - --tensor-parallel-size=1
+    - --reasoning-parser-plugin=/model/granite_thinking_parser.py
+    - --reasoning-parser=granite_thinking_parser
+    - --enable-auto-tool-choice
+    - --tool-call-parser=qwen3_coder
+    - --enable-prefix-caching
+    - --gpu-memory-utilization=0.90
+  card_notes: >
+    Card: "Use temperature=1.0 and top_p=0.95 across all tasks and serving backends"; thinking mode is the default
+    (max_new_tokens 8192, more for complex reasoning); tool-call parser qwen3_coder; reasoning parser granite_thinking_parser.
+    History thinking is truncated by the chat template by default.
+reasoning:
+  mode: thinking (model default; <think>...</think>)
+  request_extra: {chat_template_kwargs: {enable_thinking: true}}
+sampling:
+  temperature: 1.0
+  top_p: 0.95
+  presence_penalty: 0.0
+  extra: {}

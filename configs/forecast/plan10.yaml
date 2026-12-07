@@ -1,0 +1,147 @@
+# 10-model cost forecast for the final benchmark plan. Hardware: NVIDIA H100 80 GB and B300 288 GB only; everything is Nebius cash.
+# Counts of GPUs are PRELIMINARY until checked against checkpoint memory, engine support, context length, KV cache,
+# concurrency and distributed-inference needs. Evidence levels: measured | analogy | roofline | vendor-claim | assumption.
+rates:                                   # USD per GPU-hour
+  h100_spot: {from_pricing_file: configs/pricing.nebius.yaml}      # 0.79
+  h100_on_demand: 4.50
+  b300_on_demand: 9.50                   # the stated B300 assumption (headline)
+  b300_spot_floor: 0.99                  # console list says "from $0.99": a floor, shown only as a labelled sensitivity
+hardware:
+  H100: {memory_gb: 80, bandwidth_gb_s: 3350}
+  B300: {memory_gb: 288, bandwidth_gb_s: 8000}
+# Single-stream decode model: seconds per token = GB read per token / effective bandwidth + fixed per-token overhead.
+# H100 constants are FITTED to the measured Qwen3.5-9B (150.5 tok/s, 19.33 GB) and Devstral Small 2 (113.0 tok/s, 25.83 GB) runs;
+# Granite 4.2 8B (125.4 tok/s, 17.59 GB) then lies inside the low-high band, so the band is checked against a third model.
+decode:
+  reference_tok_s: 150.53                # measured Qwen3.5-9B median generation throughput
+  h100: {eff_bw_gb_s: {fast: 3150, base: 2945, slow: 2300}, overhead_ms: {fast: 0.0, base: 0.1, slow: 1.5}}
+  # multi-GPU tensor/expert parallel on B300: efficiency of aggregate bandwidth and communication overhead per token (assumptions)
+  b300_multi:
+    efficiency: {4: {fast: 0.40, base: 0.25, slow: 0.15}, 8: {fast: 0.33, base: 0.20, slow: 0.12}}
+    overhead_ms: {fast: 2.0, base: 4.0, slow: 7.0}
+  b300_single: {eff_bw_gb_s: {fast: 7400, base: 7000, slow: 5500}, overhead_ms: {fast: 0.0, base: 0.1, slow: 1.5}}
+  moe_overhead_ms: {fast: 0.5, base: 1.5, slow: 3.0}   # expert routing and grouped-GEMM overhead per token for MoE models on one GPU (assumption)
+  non_decode_factor: {fast: 1.0, base: 1.1, slow: 1.35}     # prefill / time-to-first-token share; 1.35 = Devstral's measured extra vs decode only
+setup:                                    # one-time per model session (one VM start per model)
+  load_gb_per_s: {fast: 0.40, base: 0.195, slow: 0.15}      # measured: 195 MB/s download, Granite cold weight load 88 s for 17.6 GB
+  engine_fixed_min: {fast: 3, base: 6, slow: 20}            # container start, torch.compile, KV sizing, graph capture, warm-up (measured 2.6 min on one H100)
+  verify_h: {fast: 0.3, base: 0.5, slow: 1.3}               # grader images and verification on a fresh VM (measured 1.27 h with three mistakes)
+  bootstrap_h: 0.235                     # measured on day 1: VM boot 1.4 min + bootstrap 12.7 min
+  disk_headroom: {factor: 1.25, extra_gib: 150}
+greenfield_hours_per_model: 4.0           # greenfield IDE evaluation: fixed 4 wall-clock hours per model on the same VM session (user decision 2026-12-07)
+idle_fraction: {fast: 0.03, base: 0.08, slow: 0.15}
+chains:
+  count: 2
+  steps_total: 23                         # AG-31 has 8 steps, AG-32 has 15
+  # hours for BOTH chains at the Qwen pace. base = Granite's MEASURED 3.85 h (0.56 + 3.29) converted to the Qwen pace
+  # (Granite decodes 1.2x slower per token; 65.5% of chain time is model time): 3.85 / (0.655 x 1.2 + 0.345) = 3.4 h.
+  # low = 0.6x base; high = 2.5x base for a model that keeps iterating instead of stopping early (assumption).
+  hours_at_pace: {fast: 2.0, base: 3.4, slow: 8.5}
+  model_share: 0.655                      # share of chain time in model responses (measured on AG-32: 7,747 s of 11,847 s)
+  theoretical_cap_hours: 61               # sum of the task.toml step caps: 8 x 2 h + 15 x 3 h
+workload:                                 # the 366 public main cases by pilot sub-task (bucket); counts from the plan
+  public:
+    understanding: {repo_qa: 20, commit_message: 20, module_summary: 20, pr_review: 20, test_generation: 10, __category_mean__: 20}   # last = FreshStack (no pilot proxy)
+    generation: {bigcodebench_instruct: 40, safim_block: 32, safim_control: 32, safim_api: 16, gitchameleon: 20, klavis_step: 4}
+    maintenance: {test_generation: 10, issue_fix: 10, pr_review: 20, code_smell: 40, klavis_step: 8}
+    agentic: {bfcl_multi_turn: 20, repo_translation: 4}
+  fresh: {understanding: 40, generation: 10, maintenance: 10, agentic: 6}
+models:
+  - name: IBM Granite 4.2 8B
+    checkpoint: ibm-granite/granite-4.2-8b@a7042144 (pinned 2026-12-06)
+    hardware: {gpu: H100, count: 1}
+    precision: BF16
+    params: "8B dense (IBM: 8B; Hugging Face metadata 8.79B)"
+    weights_gb: {value: 17.59, basis: measured}
+    gb_per_token: {value: 17.59, basis: "dense: weights size"}
+    output_vs_pilot: {fast: 0.8, base: 1.0, slow: 1.4, evidence: analogy, note: "thinking model, Qwen-like output length"}
+    chains_measured: true
+    measured_tok_s: 125.44            # median generation throughput on the AG-32 run
+  - name: Qwen3.5-9B
+    checkpoint: Qwen/Qwen3.5-9B@c2022362
+    hardware: {gpu: H100, count: 1}
+    precision: BF16
+    params: "9B dense"
+    weights_gb: {value: 19.33, basis: measured}
+    gb_per_token: {value: 19.33, basis: "dense: weights size"}
+    output_vs_pilot: {fast: 1.0, base: 1.0, slow: 1.0, evidence: measured}
+    measured_run: pilot-qwen3.5-9b
+  - name: JetBrains Mellum 2.1 12B Thinking
+    moe: true
+    checkpoint: JetBrains/Mellum2.1-12B-A2.5B-Thinking (standard checkpoint, no MTP, no speculative decoding; revision to pin)
+    hardware: {gpu: H100, count: 1}
+    precision: BF16
+    params: "12B total, 2.5B active (MoE)"
+    weights_gb: {value: 24.0, basis: estimate from parameters}
+    gb_per_token: {value: 5.0, basis: "2.5B active x 2 bytes"}
+    output_vs_pilot: {fast: 0.8, base: 1.0, slow: 1.3, evidence: assumption, note: "thinking model"}
+  - name: Mistral Devstral Small 2 24B
+    checkpoint: mistralai/Devstral-Small-2-24B-Instruct-2512@d9ff3a2e
+    hardware: {gpu: H100, count: 1}
+    precision: FP8 (official checkpoint; effective compute precision recorded in the run)
+    params: "24B dense"
+    weights_gb: {value: 25.83, basis: measured}
+    gb_per_token: {value: 25.83, basis: "dense: weights size"}
+    output_vs_pilot: {fast: 0.25, base: 0.25, slow: 0.25, evidence: measured}
+    measured_run: pilot-devstral-small-2
+  - name: Qwen3-Coder-30B-A3B-Instruct
+    moe: true
+    checkpoint: Qwen/Qwen3-Coder-30B-A3B-Instruct (BF16 primary; revision to pin)
+    hardware: {gpu: H100, count: 1}
+    precision: BF16
+    params: "30.5B total, 3.3B active (MoE)"
+    weights_gb: {value: 61.0, basis: estimate from parameters}
+    gb_per_token: {value: 6.6, basis: "3.3B active x 2 bytes"}
+    output_vs_pilot: {fast: 0.25, base: 0.35, slow: 0.6, evidence: analogy, note: "instruct model, no thinking trace"}
+    feasibility: "61 GB of weights on an 80 GB card leaves about 10 GB for KV cache at 0.90 memory use: validate at the chosen context."
+  - name: GPT-OSS-120B
+    moe: true
+    checkpoint: openai/gpt-oss-120b (native MXFP4, medium reasoning effort; revision to pin)
+    hardware: {gpu: H100, count: 1}
+    precision: MXFP4 (native)
+    params: "116.8B total, 5.1B active (MoE)"
+    weights_gb: {value: 65.0, basis: "estimate; MXFP4 checkpoint about 60 to 65 GB"}
+    gb_per_token: {value: 3.7, basis: "5.1B active x about 0.72 bytes (MXFP4 experts, BF16 attention)"}
+    output_vs_pilot: {fast: 0.6, base: 1.0, slow: 1.6, evidence: assumption, note: "reasoning model at medium effort; high effort is a separate optional run at about 2 to 3x output"}
+    feasibility: "about 65 GB of weights on one 80 GB card: tight, validate KV cache at 16,384 context."
+    optional_extra: {name: "high reasoning effort", output_multiplier: 2.5}
+  - name: Z.ai GLM-5.3
+    moe: true
+    checkpoint: zai-org/GLM-5.3 (FP8; revision to pin)
+    hardware: {gpu: B300, count: 4}
+    precision: FP8
+    params: "744B total, 40B active (MoE)"
+    weights_gb: {value: 744.0, basis: "estimate: parameters x 1 byte"}
+    gb_per_token: {value: 40.0, basis: "40B active x 1 byte"}
+    output_vs_pilot: {fast: 0.8, base: 1.0, slow: 1.4, evidence: assumption}
+    feasibility: "744 GB on 4 x 288 GB = 1,152 GB leaves about 400 GB for KV cache and buffers: plausible, unconfirmed."
+  - name: Mistral Large 4
+    moe: true
+    checkpoint: mistralai/Mistral-Large-4-1T-A52B (FP8; revision to pin)
+    hardware: {gpu: B300, count: 8}
+    precision: FP8
+    params: "about 1T total, 49B active (52B with embeddings)"
+    weights_gb: {value: 1000.0, basis: "estimate: parameters x 1 byte"}
+    gb_per_token: {value: 49.0, basis: "49B active x 1 byte"}
+    output_vs_pilot: {fast: 0.25, base: 0.5, slow: 0.8, evidence: analogy, note: "instruct model: Devstral measured 0.25x"}
+    feasibility: "about 1 TB on 8 x 288 GB = 2,304 GB: plausible, unconfirmed; inter-GPU fabric and actual tensor precision must be validated."
+  - name: Amazon Ergo
+    moe: true
+    checkpoint: Amazon-FMR/Ergo (native MXFP4, 626 GB published; revision to pin)
+    hardware: {gpu: B300, count: 4}
+    precision: MXFP4 (routed experts; attention and shared experts BF16)
+    params: "1.1T total (1,105.6B), 55B active (MoE)"
+    weights_gb: {value: 626.0, basis: published download size}
+    gb_per_token: {value: 41.0, basis: "55B active x about 0.75 bytes (MXFP4 routed experts, BF16 attention and shared experts)"}
+    output_vs_pilot: {fast: 0.5, base: 0.8, slow: 1.2, evidence: assumption}
+    feasibility: "626 GB on 4 x 288 GB = 1,152 GB leaves about 500 GB for KV cache: plausible. MXFP4 reduces storage and memory, not the 1.1T parameter count. Benchmark context is limited to 16,384 tokens (published maximum 1M)."
+  - name: Moonshot Kimi K3.1 Pro
+    moe: true
+    checkpoint: moonshotai/Kimi-K3.1-Pro (MXFP4 weights, MXFP8 activations; revision to pin)
+    hardware: {gpu: B300, count: 8}
+    precision: MXFP4 weights, MXFP8 activations
+    params: "about 2.8T total, 104B active (MoE)"
+    weights_gb: {value: 1500.0, basis: "estimate: 2.8T x about 0.53 bytes"}
+    gb_per_token: {value: 73.0, basis: "104B active x about 0.70 bytes"}
+    output_vs_pilot: {fast: 0.8, base: 1.0, slow: 1.4, evidence: assumption}
+    feasibility: "about 1.5 TB on 8 x 288 GB = 2,304 GB: plausible, unconfirmed; actual checkpoint size and serving config must be validated."

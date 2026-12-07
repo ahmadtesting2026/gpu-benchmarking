@@ -1,0 +1,1980 @@
+{
+  "name": "coding-benchmark-pilot-40",
+  "schema": 1,
+  "frozen_at": "2026-12-06T04:34:15.739+00:00",
+  "freeze_status": "final",
+  "open_items": [],
+  "decisions": {
+    "replacements": {
+      "U07": {
+        "approved": true,
+        "position": 40,
+        "reason": "Position 203 is out of range: default/test has 163 rows (0-162). Row 40 = 203 mod 163 (deterministic rule); not used elsewhere in the pilot."
+      },
+      "M02": {
+        "approved": true,
+        "position": 421,
+        "reason": "All four selected MLCQ rows are labelled 'none' (single reviewer), so an always-'none' answer scores 4/4. Two positive samples make M01-M04 discriminative."
+      },
+      "M04": {
+        "approved": true,
+        "position": 4878,
+        "reason": "Same as M02."
+      }
+    },
+    "adaptations": {
+      "M09": {
+        "approved": true,
+        "limits": {
+          "context_tokens": 40960
+        },
+        "reason": "SWT-bench bm25_27k zero-shot-plus prompt is ~28.6K tokens (M10: ~35.2K) plus 4-8K output; same raised limit for every model."
+      },
+      "M10": {
+        "approved": true,
+        "limits": {
+          "context_tokens": 40960
+        },
+        "reason": "As M09."
+      },
+      "A09": {
+        "approved": true,
+        "limits": {
+          "context_tokens": 32768
+        },
+        "reason": "Repository translation history grows beyond 16,384 tokens; same raised limit for every model."
+      },
+      "A10": {
+        "approved": true,
+        "limits": {
+          "context_tokens": 32768
+        },
+        "reason": "As A09."
+      }
+    },
+    "decided": {
+      "M09:context_over_limit": "approved: context_tokens 40960 for every model (2026-12-05)",
+      "M10:context_over_limit": "approved: context_tokens 40960 for every model (2026-12-05)",
+      "A10:sort_order_ambiguity": "codepoint"
+    },
+    "rubrics_approved_by": "Claude (AI) - approval delegated by the user on 2026-12-06 after review against dataset references"
+  },
+  "category_counts": {
+    "understanding": 10,
+    "generation": 10,
+    "maintenance": 10,
+    "agentic": 10
+  },
+  "evaluator_pins": {
+    "bigcodebench": "bigcode-project/bigcodebench@09dd993f46c3fbf3a799465bb96d524edcb0b199 (untrusted_check procedure)",
+    "safim": "gonglinyuan/safim@95432865d458d86458cfaff05fc8e6893dd20ff1 evaluate.py",
+    "swe_polybench": "amazon-science/SWE-PolyBench@87ffc60c120693683954d5cb45406b260c33de11",
+    "swt_bench": "logic-star-ai/swt-bench@be12d4c8e7a5315a6bd60b0cad72736e96a4af3e",
+    "bfcl": "bfcl-eval==2026.3.23 multi_turn_checker (same wheel as the data)"
+  },
+  "selection_sha256": "941913c5623992c60ff3b06e7d3afba811895607c0cf5fe9fbdd48fd9c3ddadc",
+  "membership_note": "Pilot IDs U01-A10 identify pilot cases; source.native_id + record_sha256 allow membership checks against the main benchmark.",
+  "cases": [
+    {
+      "pilot_id": "U01",
+      "category": "understanding",
+      "subtask": "repo_qa",
+      "mode": "readonly_agent",
+      "source": {
+        "name": "swe_qa_pro",
+        "dataset": "TIGER-Lab/SWE-QA-Pro-Bench",
+        "url": "https://huggingface.co/datasets/TIGER-Lab/SWE-QA-Pro-Bench",
+        "version": "596892dac60b6f500f01a7dc2becb9f66593b7b7",
+        "config": null,
+        "split": "test",
+        "position": 0,
+        "native_id": "qiboteam/qibo@2f98679c4a73#q90dbae5e4a",
+        "record_sha256": "bd6c58af0de46ff310891cf6b37c9a291ea4ce72f230ca6d88be0fe5d01afd6c",
+        "file": "data/test.jsonl",
+        "file_sha256": "bba4aade95e707d012e11e622a40687bc0efd8cc509ed4a7dd3ba24c6e365737"
+      },
+      "repository": {
+        "url": "https://github.com/qiboteam/qibo.git",
+        "commit": "2f98679c4a738d5a59de17eccd4712659d52a461"
+      },
+      "prompt_builder": "repo_qa_v1",
+      "grader": "rubric_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search"
+      ],
+      "support_status": "supported",
+      "input_hash": "799410aa8b2d195177eb0074df6617dcc1dcb1339bd8f32ce8ac3f2c49387f1d",
+      "hidden_hash": "7c38b6b6bf702027ecb53c40a29f3cf3dc6a26e26a65a018975a879c2622e217",
+      "flags": [
+        {
+          "code": "native_id_synthesized",
+          "severity": "info",
+          "message": "SWE-QA-Pro rows have no ID field; native_id = repo@commit#question-hash; record_sha256 identifies the row."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 499, projected 26,691, devstral-small-2: prompt 498, projected 26,690).",
+          "proposed_action": "Review whether the limit is adequate; report context_limit outcomes."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 30,
+        "time_limit_s": 1200,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "rubric_sha256": "86bf7093ae27456428b9d8699e601180ce04f748996d37a2f1580f007bbfe004",
+      "rubric_status": "approved"
+    },
+    {
+      "pilot_id": "U02",
+      "category": "understanding",
+      "subtask": "repo_qa",
+      "mode": "readonly_agent",
+      "source": {
+        "name": "swe_qa_pro",
+        "dataset": "TIGER-Lab/SWE-QA-Pro-Bench",
+        "url": "https://huggingface.co/datasets/TIGER-Lab/SWE-QA-Pro-Bench",
+        "version": "596892dac60b6f500f01a7dc2becb9f66593b7b7",
+        "config": null,
+        "split": "test",
+        "position": 2,
+        "native_id": "qiboteam/qibo@2f98679c4a73#q3111d31969",
+        "record_sha256": "3b122ef1c86fbf8db78dc89e72fec5353d8849dbed6f6d84213c9c70c0689278",
+        "file": "data/test.jsonl",
+        "file_sha256": "bba4aade95e707d012e11e622a40687bc0efd8cc509ed4a7dd3ba24c6e365737"
+      },
+      "repository": {
+        "url": "https://github.com/qiboteam/qibo.git",
+        "commit": "2f98679c4a738d5a59de17eccd4712659d52a461"
+      },
+      "prompt_builder": "repo_qa_v1",
+      "grader": "rubric_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search"
+      ],
+      "support_status": "supported",
+      "input_hash": "1279822937a2d975b3f8db3713afb8bb87016be53b89453b1d62c89b8070abd7",
+      "hidden_hash": "216a470fdf68cb73329409e40b36be0a6ef15d04811bc7630fff3bfbc3329e77",
+      "flags": [
+        {
+          "code": "native_id_synthesized",
+          "severity": "info",
+          "message": "SWE-QA-Pro rows have no ID field; native_id = repo@commit#question-hash; record_sha256 identifies the row."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 500, projected 26,692, devstral-small-2: prompt 499, projected 26,691).",
+          "proposed_action": "Review whether the limit is adequate; report context_limit outcomes."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 30,
+        "time_limit_s": 1200,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "rubric_sha256": "b73007ed8251ad02cbf08dca3457332e99ced9666c11c4ee9874783f29727213",
+      "rubric_status": "approved"
+    },
+    {
+      "pilot_id": "U03",
+      "category": "understanding",
+      "subtask": "repo_qa",
+      "mode": "readonly_agent",
+      "source": {
+        "name": "swe_qa_pro",
+        "dataset": "TIGER-Lab/SWE-QA-Pro-Bench",
+        "url": "https://huggingface.co/datasets/TIGER-Lab/SWE-QA-Pro-Bench",
+        "version": "596892dac60b6f500f01a7dc2becb9f66593b7b7",
+        "config": null,
+        "split": "test",
+        "position": 40,
+        "native_id": "docker/docker-py@b2a18d7209f8#qcdeacab2da",
+        "record_sha256": "05a497d1e447e82796da94a45597fbf47bd38587e1d7ccfa754f83493a637db1",
+        "file": "data/test.jsonl",
+        "file_sha256": "bba4aade95e707d012e11e622a40687bc0efd8cc509ed4a7dd3ba24c6e365737"
+      },
+      "repository": {
+        "url": "https://github.com/docker/docker-py.git",
+        "commit": "b2a18d7209f827d83cc33acb80aa31bf404ffd4b"
+      },
+      "prompt_builder": "repo_qa_v1",
+      "grader": "rubric_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search"
+      ],
+      "support_status": "supported",
+      "input_hash": "60e2348f8da527b079da75e2ba7b8e2bdceb0e1d7855d71b9d031d7330abce5e",
+      "hidden_hash": "8f91dbed740d3b5b3e93cd2b639bef5ea9ddcdc39c360b09a8d5530d6271ddc2",
+      "flags": [
+        {
+          "code": "native_id_synthesized",
+          "severity": "info",
+          "message": "SWE-QA-Pro rows have no ID field; native_id = repo@commit#question-hash; record_sha256 identifies the row."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 485, projected 26,677, devstral-small-2: prompt 483, projected 26,675).",
+          "proposed_action": "Review whether the limit is adequate; report context_limit outcomes."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 30,
+        "time_limit_s": 1200,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "rubric_sha256": "ee2034eeae5475621a89eb8ef663113171ee9b6fbb8b435fb2e484daabfd8ef7",
+      "rubric_status": "approved"
+    },
+    {
+      "pilot_id": "U04",
+      "category": "understanding",
+      "subtask": "repo_qa",
+      "mode": "readonly_agent",
+      "source": {
+        "name": "swe_qa_pro",
+        "dataset": "TIGER-Lab/SWE-QA-Pro-Bench",
+        "url": "https://huggingface.co/datasets/TIGER-Lab/SWE-QA-Pro-Bench",
+        "version": "596892dac60b6f500f01a7dc2becb9f66593b7b7",
+        "config": null,
+        "split": "test",
+        "position": 170,
+        "native_id": "pydata/xarray@82fd8320b1be#q0f539c43d5",
+        "record_sha256": "7228a62d22359afb3419e35918f957a065c4f1af23d131c3faaacf6f80520549",
+        "file": "data/test.jsonl",
+        "file_sha256": "bba4aade95e707d012e11e622a40687bc0efd8cc509ed4a7dd3ba24c6e365737"
+      },
+      "repository": {
+        "url": "https://github.com/pydata/xarray.git",
+        "commit": "82fd8320b1be7a434effd247baf07004b66b802f"
+      },
+      "prompt_builder": "repo_qa_v1",
+      "grader": "rubric_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search"
+      ],
+      "support_status": "supported",
+      "input_hash": "adbb77b6f5dced62deb049c25752ea6bc5e0ac6430cd05c5cf1c07cb2c349794",
+      "hidden_hash": "5d11e521e8cb8e77d94f0f4e9a8f1d0d22acdb79a2a0bd21f6ee82ab989d2ba3",
+      "flags": [
+        {
+          "code": "native_id_synthesized",
+          "severity": "info",
+          "message": "SWE-QA-Pro rows have no ID field; native_id = repo@commit#question-hash; record_sha256 identifies the row."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 503, projected 26,695, devstral-small-2: prompt 501, projected 26,693).",
+          "proposed_action": "Review whether the limit is adequate; report context_limit outcomes."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 30,
+        "time_limit_s": 1200,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "rubric_sha256": "48a13ae409b5f9feb98c545bf7a75a65bc26c0cc544a73bf9e2eca5990cb1779",
+      "rubric_status": "approved"
+    },
+    {
+      "pilot_id": "U05",
+      "category": "understanding",
+      "subtask": "commit_message",
+      "mode": "single",
+      "source": {
+        "name": "lca_cmg",
+        "dataset": "JetBrains-Research/lca-commit-message-generation",
+        "url": "https://huggingface.co/datasets/JetBrains-Research/lca-commit-message-generation",
+        "version": "7079c26e313f8376249f2b0368bef9830494f055",
+        "config": "default",
+        "split": "test",
+        "position": 5,
+        "native_id": "783d157701ea6afa16a620669f89720864e62e9e",
+        "record_sha256": "57db97ac67646bfb35ed060ab4360bed002886e9ab8087c014bcfd98774f4966",
+        "file": "commitchronicle-py-long/test-00000-of-00001-c91b0bca349ab4a3.parquet",
+        "file_sha256": "4a7e066894e692a1d1e94a5d94676c1c4bd8cab75ac7fa158476eeb51ab413cb"
+      },
+      "repository": {
+        "url": "https://github.com/cupy/cupy.git",
+        "commit": "783d157701ea6afa16a620669f89720864e62e9e"
+      },
+      "prompt_builder": "commit_message_v1",
+      "grader": "rubric_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "f9f37b4d97133195b0ad8f6fb673217b6c313ecac4aa3f0f56e3a1096ab7ce03",
+      "hidden_hash": "bedf6fc21e9ed539756c42e58f99c870d61e3f3879340141998a9d9261b98d27",
+      "flags": [],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "rubric_sha256": "0d155fc773807980551ebd9ae004a5e4ddf7e84a842e2a302477ea1730903541",
+      "rubric_status": "approved"
+    },
+    {
+      "pilot_id": "U06",
+      "category": "understanding",
+      "subtask": "commit_message",
+      "mode": "single",
+      "source": {
+        "name": "lca_cmg",
+        "dataset": "JetBrains-Research/lca-commit-message-generation",
+        "url": "https://huggingface.co/datasets/JetBrains-Research/lca-commit-message-generation",
+        "version": "7079c26e313f8376249f2b0368bef9830494f055",
+        "config": "default",
+        "split": "test",
+        "position": 71,
+        "native_id": "bb15b5af1f7af13c8deecadf7bef5a78b8fc366c",
+        "record_sha256": "68a8d2a2ee5a52f6346860b8383f5dc2d6b10e175394caf2c246c1dadbddf7bb",
+        "file": "commitchronicle-py-long/test-00000-of-00001-c91b0bca349ab4a3.parquet",
+        "file_sha256": "4a7e066894e692a1d1e94a5d94676c1c4bd8cab75ac7fa158476eeb51ab413cb"
+      },
+      "repository": {
+        "url": "https://github.com/pyglet/pyglet.git",
+        "commit": "bb15b5af1f7af13c8deecadf7bef5a78b8fc366c"
+      },
+      "prompt_builder": "commit_message_v1",
+      "grader": "rubric_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "abb2d426b154b609362b9b51de4d3d4bb133d763c9f0c32e6dd07fc27aa3e513",
+      "hidden_hash": "b2b59557b12a75bd6cf7fa3fd18361506403ad374e4e32920d7c3cdc794db9da",
+      "flags": [],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "rubric_sha256": "164a65ec547dda41cc1a3bf5689841942c8af0bb90d95e5b09ae32c907eb4a2b",
+      "rubric_status": "approved"
+    },
+    {
+      "pilot_id": "U07",
+      "category": "understanding",
+      "subtask": "commit_message",
+      "mode": "single",
+      "source": {
+        "name": "lca_cmg",
+        "dataset": "JetBrains-Research/lca-commit-message-generation",
+        "url": "https://huggingface.co/datasets/JetBrains-Research/lca-commit-message-generation",
+        "version": "7079c26e313f8376249f2b0368bef9830494f055",
+        "config": "default",
+        "split": "test",
+        "position": 40,
+        "native_id": "b9747bc011e9e9830ab147327d7aeaa8447ad2d7",
+        "record_sha256": "5417473bb061fc4d019c3f5d2226b702d1851213934cf134ac666a06165c1d53",
+        "file": "commitchronicle-py-long/test-00000-of-00001-c91b0bca349ab4a3.parquet",
+        "file_sha256": "4a7e066894e692a1d1e94a5d94676c1c4bd8cab75ac7fa158476eeb51ab413cb"
+      },
+      "repository": {
+        "url": "https://github.com/apache/libcloud.git",
+        "commit": "b9747bc011e9e9830ab147327d7aeaa8447ad2d7"
+      },
+      "prompt_builder": "commit_message_v1",
+      "grader": "rubric_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "504cfb257f9296b0fe1e3d7addbb4db21f561abf04cec3904521f4fd5446842e",
+      "hidden_hash": "fa9369d095ff94a0e7f57e357c817cf95034350f8967e4e33b40b888f1378507",
+      "replaced_from": {
+        "source": "lca_cmg",
+        "config": "default",
+        "split": "test",
+        "position": 203,
+        "native_id": null
+      },
+      "replacement_reason": "Position 203 is out of range: default/test has 163 rows (0-162). Row 40 = 203 mod 163 (deterministic rule); not used elsewhere in the pilot.",
+      "flags": [],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "rubric_sha256": "a45d7d34c3a7bc3bdb3a08b89a1253e68f58f6f4b169bf3da85fe5a5b68498fc",
+      "rubric_status": "approved"
+    },
+    {
+      "pilot_id": "U08",
+      "category": "understanding",
+      "subtask": "module_summary",
+      "mode": "readonly_agent",
+      "source": {
+        "name": "lca_modsum",
+        "dataset": "JetBrains-Research/lca-module-summarization",
+        "url": "https://huggingface.co/datasets/JetBrains-Research/lca-module-summarization",
+        "version": "ac7ce1539f66c369817f524c1e19194f0873d706",
+        "config": null,
+        "split": "test",
+        "position": 8,
+        "native_id": "ynput__OpenPype/openpype/modules/ftrack/python2_vendor/ftrack-python-api/doc/example/review_session.rst",
+        "record_sha256": "6e65ca09826467307b0a6d9a8d6f6b34668ad9593f898f0d4c65cbc47cad3b7e",
+        "file": "data/test-00000-of-00001-da45e3587e8b999a.parquet",
+        "file_sha256": "90f79233026df1b18835219f17e16b5f79c10e7f0c8f52af46b5dfdf5209eee3"
+      },
+      "repository": null,
+      "prompt_builder": "module_summary_v1",
+      "grader": "rubric_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search"
+      ],
+      "support_status": "supported",
+      "input_hash": "4dfc1e11f04916d85d62ea5ed1f75307a2247c9b7042c839ff92d11c2e90b07a",
+      "hidden_hash": "afae83331f25645d1ddfa0a6af51631f4ef16a91352b12e2a855cc32adf008bb",
+      "flags": [
+        {
+          "code": "context_adaptation",
+          "severity": "warning",
+          "message": "Benchmark ships the relevant code inline (89,420 chars, more than a 16,384-token window). Adaptation: the model reads the relevant files incrementally with read-only tools instead of receiving the whole context in one prompt. The target doc file is removed from the workspace."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 476, projected 26,668, devstral-small-2: prompt 481, projected 26,673).",
+          "proposed_action": "Review whether the limit is adequate; report context_limit outcomes."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 30,
+        "time_limit_s": 1200,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "rubric_sha256": "197b3e05d866d366018d1b22b724613c38fca07baa9cbbf0d83bd3abd7e0fbe1",
+      "rubric_status": "approved"
+    },
+    {
+      "pilot_id": "U09",
+      "category": "understanding",
+      "subtask": "module_summary",
+      "mode": "readonly_agent",
+      "source": {
+        "name": "lca_modsum",
+        "dataset": "JetBrains-Research/lca-module-summarization",
+        "url": "https://huggingface.co/datasets/JetBrains-Research/lca-module-summarization",
+        "version": "ac7ce1539f66c369817f524c1e19194f0873d706",
+        "config": null,
+        "split": "test",
+        "position": 77,
+        "native_id": "pytorch__vision/docs/source/transforms.rst",
+        "record_sha256": "2fb9309577e8cf065c2c5312cca1b335dd13841e8139ccb67e0dfbefd0451ada",
+        "file": "data/test-00000-of-00001-da45e3587e8b999a.parquet",
+        "file_sha256": "90f79233026df1b18835219f17e16b5f79c10e7f0c8f52af46b5dfdf5209eee3"
+      },
+      "repository": null,
+      "prompt_builder": "module_summary_v1",
+      "grader": "rubric_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search"
+      ],
+      "support_status": "supported",
+      "input_hash": "4487c6b6b3135ad774bf8c8eae0498ca8a3708bd4964d1cf68469a12a27567e4",
+      "hidden_hash": "35659584d35ed83fddea0ef70332b83aa0a4d0bfee64aa1d9e425a2657d665ae",
+      "flags": [
+        {
+          "code": "context_adaptation",
+          "severity": "warning",
+          "message": "Benchmark ships the relevant code inline (69,399 chars, more than a 16,384-token window). Adaptation: the model reads the relevant files incrementally with read-only tools instead of receiving the whole context in one prompt. The target doc file is removed from the workspace."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 472, projected 26,664, devstral-small-2: prompt 478, projected 26,670).",
+          "proposed_action": "Review whether the limit is adequate; report context_limit outcomes."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 30,
+        "time_limit_s": 1200,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "rubric_sha256": "331c3d3d0a29ea69615c7716e5c03b7007375b6119cdd98a21c729b5114c058a",
+      "rubric_status": "approved"
+    },
+    {
+      "pilot_id": "U10",
+      "category": "understanding",
+      "subtask": "module_summary",
+      "mode": "readonly_agent",
+      "source": {
+        "name": "lca_modsum",
+        "dataset": "JetBrains-Research/lca-module-summarization",
+        "url": "https://huggingface.co/datasets/JetBrains-Research/lca-module-summarization",
+        "version": "ac7ce1539f66c369817f524c1e19194f0873d706",
+        "config": null,
+        "split": "test",
+        "position": 155,
+        "native_id": "mitogen-hq__mitogen/docs/getting_started.rst",
+        "record_sha256": "e07fe77d90e4213ee99f660f887a210859571d0645c07e9bf2a570346a933b00",
+        "file": "data/test-00000-of-00001-da45e3587e8b999a.parquet",
+        "file_sha256": "90f79233026df1b18835219f17e16b5f79c10e7f0c8f52af46b5dfdf5209eee3"
+      },
+      "repository": null,
+      "prompt_builder": "module_summary_v1",
+      "grader": "rubric_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search"
+      ],
+      "support_status": "supported",
+      "input_hash": "4e5d689ecc70f3031a44d3e471d2a268488c3ba8f2aaab0b3eaa40d3e876f13c",
+      "hidden_hash": "4deb37cdbc844acb66ae313704938413b227977f605389a046e8395f82946a74",
+      "flags": [
+        {
+          "code": "context_adaptation",
+          "severity": "warning",
+          "message": "Benchmark ships the relevant code inline (243,142 chars, more than a 16,384-token window). Adaptation: the model reads the relevant files incrementally with read-only tools instead of receiving the whole context in one prompt. The target doc file is removed from the workspace."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 466, projected 26,658, devstral-small-2: prompt 468, projected 26,660).",
+          "proposed_action": "Review whether the limit is adequate; report context_limit outcomes."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 30,
+        "time_limit_s": 1200,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "rubric_sha256": "eb3c7f6fb890e37f9a85cae5e1073035eeed0180bd3f32da427e4e03123f4130",
+      "rubric_status": "approved"
+    },
+    {
+      "pilot_id": "G01",
+      "category": "generation",
+      "subtask": "bigcodebench_instruct",
+      "mode": "single",
+      "source": {
+        "name": "bigcodebench",
+        "dataset": "bigcode/bigcodebench",
+        "url": "https://huggingface.co/datasets/bigcode/bigcodebench",
+        "version": "b74c0d0bf70d2c0bc459be537895cca163007f1a",
+        "config": null,
+        "split": "v0.1.4",
+        "position": null,
+        "native_id": "BigCodeBench/0",
+        "record_sha256": "5888a33b8d94c661768670606d2a080f63ab631a54a813d219842f08348321cc",
+        "file": "data/v0.1.4-00000-of-00001.parquet",
+        "file_sha256": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
+        "evaluator": "bigcode-project/bigcodebench@09dd993f46c3fbf3a799465bb96d524edcb0b199 (untrusted_check procedure)"
+      },
+      "repository": null,
+      "prompt_builder": "bcb_instruct_v1",
+      "grader": "bigcodebench_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "58adcb84c6754e6005ee39b5b2936026620ebd82f47ddd0f2b41b451538d276e",
+      "hidden_hash": "191db00dbaffd23b08f9c3d6174ad8506db30f13daeff614d305ec5aac3c74e0",
+      "flags": [
+        {
+          "code": "stdlib_only",
+          "severity": "info",
+          "message": "libs=['random', 'itertools']: standard library only; graded by the official BigCodeBench sanitize + untrusted_check (pinned commit) in cbench-bcb:official."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "G02",
+      "category": "generation",
+      "subtask": "bigcodebench_instruct",
+      "mode": "single",
+      "source": {
+        "name": "bigcodebench",
+        "dataset": "bigcode/bigcodebench",
+        "url": "https://huggingface.co/datasets/bigcode/bigcodebench",
+        "version": "b74c0d0bf70d2c0bc459be537895cca163007f1a",
+        "config": null,
+        "split": "v0.1.4",
+        "position": null,
+        "native_id": "BigCodeBench/12",
+        "record_sha256": "dde111fbc93ae1151f1738d298adc81ec384ca4b79d34c65f6adfce00048f227",
+        "file": "data/v0.1.4-00000-of-00001.parquet",
+        "file_sha256": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
+        "evaluator": "bigcode-project/bigcodebench@09dd993f46c3fbf3a799465bb96d524edcb0b199 (untrusted_check procedure)"
+      },
+      "repository": null,
+      "prompt_builder": "bcb_instruct_v1",
+      "grader": "bigcodebench_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "9fd4f965e392659e329129fa799116cb126ac7fbfe483c3d4a7a93480e04be7f",
+      "hidden_hash": "ae4a3953cac02e287024615b480e19a403f61fded1c8eb563dacb6da9d07df52",
+      "flags": [
+        {
+          "code": "stdlib_only",
+          "severity": "info",
+          "message": "libs=['subprocess', 'datetime', 'json', 'os']: standard library only; graded by the official BigCodeBench sanitize + untrusted_check (pinned commit) in cbench-bcb:official."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "G03",
+      "category": "generation",
+      "subtask": "bigcodebench_instruct",
+      "mode": "single",
+      "source": {
+        "name": "bigcodebench",
+        "dataset": "bigcode/bigcodebench",
+        "url": "https://huggingface.co/datasets/bigcode/bigcodebench",
+        "version": "b74c0d0bf70d2c0bc459be537895cca163007f1a",
+        "config": null,
+        "split": "v0.1.4",
+        "position": null,
+        "native_id": "BigCodeBench/14",
+        "record_sha256": "2dbe60e19b998515b830f6acd3fc1b66a5ea204ca94674b9ed7c2fbc4a99bcdf",
+        "file": "data/v0.1.4-00000-of-00001.parquet",
+        "file_sha256": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
+        "evaluator": "bigcode-project/bigcodebench@09dd993f46c3fbf3a799465bb96d524edcb0b199 (untrusted_check procedure)"
+      },
+      "repository": null,
+      "prompt_builder": "bcb_instruct_v1",
+      "grader": "bigcodebench_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "b984c91358f58cb166844e5e7914ee96575d67076ab2334256222a42a4e1ac2b",
+      "hidden_hash": "f19791f4ffb8ef23a248dd54aa12ad27bb0d54141a8203abb8bea736f324d2f1",
+      "flags": [
+        {
+          "code": "stdlib_only",
+          "severity": "info",
+          "message": "libs=['configparser', 'shutil', 'os']: standard library only; graded by the official BigCodeBench sanitize + untrusted_check (pinned commit) in cbench-bcb:official."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "G04",
+      "category": "generation",
+      "subtask": "safim_block",
+      "mode": "single",
+      "source": {
+        "name": "safim",
+        "dataset": "gonglinyuan/safim",
+        "url": "https://huggingface.co/datasets/gonglinyuan/safim",
+        "version": "be132cc15372e90b6f03a608e77f2d940e384edb",
+        "config": "block_v2",
+        "split": "test",
+        "position": 7,
+        "native_id": "block_completion_v2_000007",
+        "record_sha256": "45722811c8d138edaa3ad72332261a874f9ef72e5746e399efce627580e82e86",
+        "file": "block_completion_v2.jsonl.gz",
+        "file_sha256": "e9c23b9949a20feb19ff4850c82a43ad757a509c96327d7df79ef65b57f13448",
+        "evaluator": "gonglinyuan/safim@95432865d458d86458cfaff05fc8e6893dd20ff1 evaluate.py"
+      },
+      "repository": null,
+      "prompt_builder": "safim_v1",
+      "grader": "safim_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "14947c0e719ba47801aa9e236b65e811b3164355c7adef93ec3c7309b2896ae3",
+      "hidden_hash": "e7faca934122e5e2c5fff1f6084d8f3cbd3f85c73253bffe4246b40b61ff7c0f",
+      "flags": [],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "G05",
+      "category": "generation",
+      "subtask": "safim_block",
+      "mode": "single",
+      "source": {
+        "name": "safim",
+        "dataset": "gonglinyuan/safim",
+        "url": "https://huggingface.co/datasets/gonglinyuan/safim",
+        "version": "be132cc15372e90b6f03a608e77f2d940e384edb",
+        "config": "block_v2",
+        "split": "test",
+        "position": 143,
+        "native_id": "block_completion_v2_000143",
+        "record_sha256": "4f19b476223fa91128862ce6d420e34c7ff789d60c2c2799d9a54f11f7262c7f",
+        "file": "block_completion_v2.jsonl.gz",
+        "file_sha256": "e9c23b9949a20feb19ff4850c82a43ad757a509c96327d7df79ef65b57f13448",
+        "evaluator": "gonglinyuan/safim@95432865d458d86458cfaff05fc8e6893dd20ff1 evaluate.py"
+      },
+      "repository": null,
+      "prompt_builder": "safim_v1",
+      "grader": "safim_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "143d5438abd0130e92fe35fe80637c349dc24fbb3b52fc81bf644acf470f7830",
+      "hidden_hash": "3da4299e89c783d34a1350ae35fa248ae52744ea704d219a636aef26501a0d92",
+      "flags": [],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "G06",
+      "category": "generation",
+      "subtask": "safim_control",
+      "mode": "single",
+      "source": {
+        "name": "safim",
+        "dataset": "gonglinyuan/safim",
+        "url": "https://huggingface.co/datasets/gonglinyuan/safim",
+        "version": "be132cc15372e90b6f03a608e77f2d940e384edb",
+        "config": "control_fixed",
+        "split": "test",
+        "position": 11,
+        "native_id": "control_completion_000011",
+        "record_sha256": "ab0d2fd3b643ba0f882b0c0ee604526519f69801a448674279128e9de26e4f88",
+        "file": "control_completion_fixed.jsonl.gz",
+        "file_sha256": "22f394519c393b36dc1c68f30e9b1175e4a50cfc09b27dca3081b69262a3b3b5",
+        "evaluator": "gonglinyuan/safim@95432865d458d86458cfaff05fc8e6893dd20ff1 evaluate.py"
+      },
+      "repository": null,
+      "prompt_builder": "safim_v1",
+      "grader": "safim_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "79e1878828acf385a298a9aa3e39d4a7f9fba77ec6d9c102ee9f48d346353e0b",
+      "hidden_hash": "fd8140f7a2e3d7884af9c440f2a02ece976d734798ae91ba93cce1fe74b291be",
+      "flags": [],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "G07",
+      "category": "generation",
+      "subtask": "safim_control",
+      "mode": "single",
+      "source": {
+        "name": "safim",
+        "dataset": "gonglinyuan/safim",
+        "url": "https://huggingface.co/datasets/gonglinyuan/safim",
+        "version": "be132cc15372e90b6f03a608e77f2d940e384edb",
+        "config": "control_fixed",
+        "split": "test",
+        "position": 109,
+        "native_id": "control_completion_000109",
+        "record_sha256": "e1ad5cd064ddf78fe6603884670fb0269296aa59e502c6aeccc057b67e1dde19",
+        "file": "control_completion_fixed.jsonl.gz",
+        "file_sha256": "22f394519c393b36dc1c68f30e9b1175e4a50cfc09b27dca3081b69262a3b3b5",
+        "evaluator": "gonglinyuan/safim@95432865d458d86458cfaff05fc8e6893dd20ff1 evaluate.py"
+      },
+      "repository": null,
+      "prompt_builder": "safim_v1",
+      "grader": "safim_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "07941f55a0186908cd70a1e308037f408152c14590de9b65745ae3f21833e364",
+      "hidden_hash": "6ed282b3c1a56662e37f7bb9d0ba842184369ac905a308fc46dc9c4fb7d5a9b9",
+      "flags": [],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "G08",
+      "category": "generation",
+      "subtask": "safim_api",
+      "mode": "single",
+      "source": {
+        "name": "safim",
+        "dataset": "gonglinyuan/safim",
+        "url": "https://huggingface.co/datasets/gonglinyuan/safim",
+        "version": "be132cc15372e90b6f03a608e77f2d940e384edb",
+        "config": "api",
+        "split": "test",
+        "position": 53,
+        "native_id": "api_completion_000053",
+        "record_sha256": "de1085afbb035a5d386e32f35d76304dd0e14207a4a70434c7ba39fd081e9f0f",
+        "file": "api_completion.jsonl.gz",
+        "file_sha256": "1b6e0b23b90d55f22bfc8a83ced1ca5266c19343399ca6e4be56b7ebd3fc62d2",
+        "evaluator": "gonglinyuan/safim@95432865d458d86458cfaff05fc8e6893dd20ff1 evaluate.py"
+      },
+      "repository": null,
+      "prompt_builder": "safim_v1",
+      "grader": "safim_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "1b476775dfb9ac84572ae63714f495ba8db7dc1ce38eff3c464a2a96860e90fc",
+      "hidden_hash": "1fd6518539bafc8628ec8427e3557ff81b109a0507033dded96b38f61453d2c5",
+      "flags": [
+        {
+          "code": "syntax_match_grading",
+          "severity": "info",
+          "message": "No unit tests: graded by SAFIM's official syntax_match against ground truth (as in evaluate.py)."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "G09",
+      "category": "generation",
+      "subtask": "gitchameleon",
+      "mode": "single",
+      "source": {
+        "name": "gitchameleon",
+        "dataset": "cabbage972/GitChameleon-2.0",
+        "url": "https://huggingface.co/datasets/cabbage972/GitChameleon-2.0",
+        "version": "799a6a33e572a07a8985914e7251f5dea54b0ac4",
+        "config": "problems",
+        "split": "train",
+        "position": 19,
+        "native_id": "19",
+        "record_sha256": "cf9425c1dd7e146f9fb6d29828fffdd1534c5cb85141cad0cf68593bc3752ef5",
+        "file": "dataset.jsonl",
+        "file_sha256": "978c7c581cad399989cb8399ec208ddd0edb6260ef576b3ce442aeaae455609e"
+      },
+      "repository": null,
+      "prompt_builder": "gitchameleon_v1",
+      "grader": "gitchameleon_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "ce1ab82d05869a967cd791a8214e640fee196d6470445cb9e5cdd09aa29e82c3",
+      "hidden_hash": "26a42a2ae6e94a598d2e6cdd71a8df6ae5700a07dd8a7b5049481e7adbf789a6",
+      "flags": [
+        {
+          "code": "split_resolved",
+          "severity": "info",
+          "message": "GitChameleon 2.0 'problems' configuration has a single split named 'train' (no test split)."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "G10",
+      "category": "generation",
+      "subtask": "gitchameleon",
+      "mode": "single",
+      "source": {
+        "name": "gitchameleon",
+        "dataset": "cabbage972/GitChameleon-2.0",
+        "url": "https://huggingface.co/datasets/cabbage972/GitChameleon-2.0",
+        "version": "799a6a33e572a07a8985914e7251f5dea54b0ac4",
+        "config": "problems",
+        "split": "train",
+        "position": 137,
+        "native_id": "138",
+        "record_sha256": "2256b365bdd0be9a67c57334de603956ec6a3ca2f12e432f0f32c2c15bbc9c30",
+        "file": "dataset.jsonl",
+        "file_sha256": "978c7c581cad399989cb8399ec208ddd0edb6260ef576b3ce442aeaae455609e"
+      },
+      "repository": null,
+      "prompt_builder": "gitchameleon_v1",
+      "grader": "gitchameleon_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "8694e70f73223663d16ec76691d8aea295e6df821752cc961f87d6babbbe1cb9",
+      "hidden_hash": "6143ad33e0392c78855769d93c149f5a651a58e7b30d3eda5b00d2aa38e2d337",
+      "flags": [
+        {
+          "code": "position_vs_example_id",
+          "severity": "info",
+          "message": "Record at position 137 has example_id 138; the manifest records both."
+        },
+        {
+          "code": "split_resolved",
+          "severity": "info",
+          "message": "GitChameleon 2.0 'problems' configuration has a single split named 'train' (no test split)."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "M01",
+      "category": "maintenance",
+      "subtask": "code_smell",
+      "mode": "single",
+      "source": {
+        "name": "mlcq",
+        "dataset": "MLCQ: Industry-relevant code smell data set (Zenodo)",
+        "url": "https://zenodo.org/records/3666840",
+        "version": "1.1",
+        "config": null,
+        "split": "MLCQCodeSmellSamples.csv",
+        "position": 12,
+        "native_id": "review:538/sample:5799022",
+        "record_sha256": "f9ab6f82fd63aa04731b4ed1379e7f0db71069463a50f9dde5e811f39b04324f",
+        "file": "MLCQCodeSmellSamples.csv",
+        "file_sha256": "8e05db55150a984f0b08ab211f5f612374790ea918ba08afc290cf122b63551b"
+      },
+      "repository": {
+        "url": "https://github.com/apache/tapestry-5.git",
+        "commit": "542950fc0266e8f9be1aacb5d6ba92146ae20f1b"
+      },
+      "prompt_builder": "code_smell_v1",
+      "grader": "mlcq_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "9d8aaea61e3cabb8389221faec9ef7655a52ce89d81f28f08416219b36735827",
+      "hidden_hash": "49e5a76eb76b7edec5c11a63db76b4fcd072a55150f8d29b5993c677390327a5",
+      "flags": [
+        {
+          "code": "label_all_none",
+          "severity": "warning",
+          "message": "All 1 reviewer label(s) for this sample/smell are 'none'. A model that always answers 'no smell' passes; the four selected MLCQ rows are all 'none', so M01-M04 cannot separate a capable model from a trivial baseline.",
+          "proposed_action": "Consider replacing some rows with positives (see issues.md proposal)."
+        },
+        {
+          "code": "single_reviewer",
+          "severity": "info",
+          "message": "Only one reviewer labelled this sample/smell."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "M02",
+      "category": "maintenance",
+      "subtask": "code_smell",
+      "mode": "single",
+      "source": {
+        "name": "mlcq",
+        "dataset": "MLCQ: Industry-relevant code smell data set (Zenodo)",
+        "url": "https://zenodo.org/records/3666840",
+        "version": "1.1",
+        "config": null,
+        "split": "MLCQCodeSmellSamples.csv",
+        "position": 421,
+        "native_id": "review:953/sample:6634791",
+        "record_sha256": "72b3216e33c2e7bb1eac29cdf12bedae7738b14a2aea729bc961ddc0e5922b8a",
+        "file": "MLCQCodeSmellSamples.csv",
+        "file_sha256": "8e05db55150a984f0b08ab211f5f612374790ea918ba08afc290cf122b63551b"
+      },
+      "repository": {
+        "url": "https://github.com/Esri/geoportal-server-harvester.git",
+        "commit": "b8c69260e3d6ec10df6514c201219e690cfba048"
+      },
+      "prompt_builder": "code_smell_v1",
+      "grader": "mlcq_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "f05142fa16ebed1e7fcfdbb6c7f41c3e44c6dfe8ace074a91248a5e0c87f7818",
+      "hidden_hash": "bdb1912c4aa0868f6493da2169e5ca4fcf35a92778d6e4ab172da374cbc1193a",
+      "replaced_from": {
+        "source": "mlcq",
+        "config": null,
+        "split": "MLCQCodeSmellSamples.csv",
+        "position": 217,
+        "native_id": null
+      },
+      "replacement_reason": "All four selected MLCQ rows are labelled 'none' (single reviewer), so an always-'none' answer scores 4/4. Two positive samples make M01-M04 discriminative.",
+      "flags": [],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "M03",
+      "category": "maintenance",
+      "subtask": "code_smell",
+      "mode": "single",
+      "source": {
+        "name": "mlcq",
+        "dataset": "MLCQ: Industry-relevant code smell data set (Zenodo)",
+        "url": "https://zenodo.org/records/3666840",
+        "version": "1.1",
+        "config": null,
+        "split": "MLCQCodeSmellSamples.csv",
+        "position": 1543,
+        "native_id": "review:2081/sample:8579440",
+        "record_sha256": "cd08e94b63ea6816eb2742c2b82111a65f40dacbf1845ad3198d15171f2a0980",
+        "file": "MLCQCodeSmellSamples.csv",
+        "file_sha256": "8e05db55150a984f0b08ab211f5f612374790ea918ba08afc290cf122b63551b"
+      },
+      "repository": {
+        "url": "https://github.com/apache/hbase.git",
+        "commit": "44f8abd5c65c59e9d09f6ad14b3c825f145d8e4f"
+      },
+      "prompt_builder": "code_smell_v1",
+      "grader": "mlcq_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "8e60e178e98966b4045757bdd8f840e5a738ca077f99d3037f945ae34f4037d2",
+      "hidden_hash": "c186940784b3959bc47d36608b57cc781ae242dacbc954fe1d0b1c0448028d3e",
+      "flags": [
+        {
+          "code": "label_all_none",
+          "severity": "warning",
+          "message": "All 1 reviewer label(s) for this sample/smell are 'none'. A model that always answers 'no smell' passes; the four selected MLCQ rows are all 'none', so M01-M04 cannot separate a capable model from a trivial baseline.",
+          "proposed_action": "Consider replacing some rows with positives (see issues.md proposal)."
+        },
+        {
+          "code": "single_reviewer",
+          "severity": "info",
+          "message": "Only one reviewer labelled this sample/smell."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "M04",
+      "category": "maintenance",
+      "subtask": "code_smell",
+      "mode": "single",
+      "source": {
+        "name": "mlcq",
+        "dataset": "MLCQ: Industry-relevant code smell data set (Zenodo)",
+        "url": "https://zenodo.org/records/3666840",
+        "version": "1.1",
+        "config": null,
+        "split": "MLCQCodeSmellSamples.csv",
+        "position": 4878,
+        "native_id": "review:5449/sample:8295253",
+        "record_sha256": "518aaf59a2675c5e40636044d43cf9c8cb557f7fd05ef652856d2d68ab3ed0a6",
+        "file": "MLCQCodeSmellSamples.csv",
+        "file_sha256": "8e05db55150a984f0b08ab211f5f612374790ea918ba08afc290cf122b63551b"
+      },
+      "repository": {
+        "url": "https://github.com/apache/james-project.git",
+        "commit": "fa24a096a5853459c3769a34ccc68feb91626bfa"
+      },
+      "prompt_builder": "code_smell_v1",
+      "grader": "mlcq_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "495dc29a138f94b94049b019d1e3401f0fcd306864f355bbd765b9ea12e0863a",
+      "hidden_hash": "91e094bdff2270b20904a9dc5688e869b32a0d82a7f2aeb4d55dd2448f1bf89f",
+      "replaced_from": {
+        "source": "mlcq",
+        "config": null,
+        "split": "MLCQCodeSmellSamples.csv",
+        "position": 4081,
+        "native_id": null
+      },
+      "replacement_reason": "Same as M02.",
+      "flags": [],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "M05",
+      "category": "maintenance",
+      "subtask": "pr_review",
+      "mode": "single",
+      "source": {
+        "name": "swe_prbench",
+        "dataset": "foundry-ai/swe-prbench",
+        "url": "https://huggingface.co/datasets/foundry-ai/swe-prbench",
+        "version": "b87f5797aef3ed2c3153bb1304ea4d801d36ba6e",
+        "config": null,
+        "split": "prs",
+        "position": null,
+        "native_id": "dask__12221",
+        "record_sha256": "fa13aecb81dd8f185d65369803da9c46b77136e3ba7b6944c2c32e4d2abd80ee",
+        "file": "dataset/prs.jsonl",
+        "file_sha256": "a58e1f713533f6bc260a93f6e234b85acd16a77f55a756893694b96495eb43cd"
+      },
+      "repository": {
+        "url": "https://github.com/dask/dask.git",
+        "commit": "0a075534b29af7364b82fdf04a33838ab7189d77",
+        "head_commit": "59dab320f45e409dec89df9e13f02cb049db6eb4"
+      },
+      "prompt_builder": "pr_review_v1",
+      "grader": "prbench_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "b51f3974438e4150804d743c4be3f1179fe2289ef4296c7da694db3fcff1c35f",
+      "hidden_hash": "3ad9951e271c8418d8dbd4bf72bf8fe87a23c3fc6f71e017f291e0331f17d590",
+      "flags": [
+        {
+          "code": "judge_adaptation",
+          "severity": "warning",
+          "message": "Official scoring uses a GPT-5.2 judge; pilot uses location pre-match + blinded human confirmation (pending_manual until graded)."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "M06",
+      "category": "maintenance",
+      "subtask": "pr_review",
+      "mode": "single",
+      "source": {
+        "name": "swe_prbench",
+        "dataset": "foundry-ai/swe-prbench",
+        "url": "https://huggingface.co/datasets/foundry-ai/swe-prbench",
+        "version": "b87f5797aef3ed2c3153bb1304ea4d801d36ba6e",
+        "config": null,
+        "split": "prs",
+        "position": null,
+        "native_id": "prowler__9865",
+        "record_sha256": "0ef2a579b19ea95bababd307512b21b577e53f1bb34a18517b02e28a5f21e7d1",
+        "file": "dataset/prs.jsonl",
+        "file_sha256": "a58e1f713533f6bc260a93f6e234b85acd16a77f55a756893694b96495eb43cd"
+      },
+      "repository": {
+        "url": "https://github.com/prowler-cloud/prowler.git",
+        "commit": "5407f3c68ea65a184bbb1ee484a21a17a20c6b23",
+        "head_commit": "bbd6da60b62dc73d7632a7c75e80ebdeaf6ab5f0"
+      },
+      "prompt_builder": "pr_review_v1",
+      "grader": "prbench_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "3001c81b04908054f2852ffe7a1dad165f915105132a463260e7e9cc4823df52",
+      "hidden_hash": "f95d1ac6db2618935e16fb326cdf39bba25c2a551df3110f1d893567873748e3",
+      "flags": [
+        {
+          "code": "judge_adaptation",
+          "severity": "warning",
+          "message": "Official scoring uses a GPT-5.2 judge; pilot uses location pre-match + blinded human confirmation (pending_manual until graded)."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "M07",
+      "category": "maintenance",
+      "subtask": "issue_fix",
+      "mode": "edit_agent",
+      "source": {
+        "name": "swe_polybench",
+        "dataset": "AmazonScience/SWE-PolyBench",
+        "url": "https://huggingface.co/datasets/AmazonScience/SWE-PolyBench",
+        "version": "d56445f9940eae4e9d2974ec66820c2f1d7754e6",
+        "config": null,
+        "split": "test",
+        "position": 17,
+        "native_id": "google__gson-1904",
+        "record_sha256": "2804558b16978c9544c73d779352594329a57d35c93e0d1ecdc37cde23eac3ba",
+        "file": "test.csv",
+        "file_sha256": "17ad661b20e9af1e2067fbbc2e2658a21137d56693570d1d07f966d8bc0408b7",
+        "evaluator": "amazon-science/SWE-PolyBench@87ffc60c120693683954d5cb45406b260c33de11"
+      },
+      "repository": {
+        "url": "https://github.com/google/gson.git",
+        "commit": "97938283a77707cdf231a7ebdcbee937f289ad31"
+      },
+      "prompt_builder": "issue_fix_v1",
+      "grader": "polybench_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search",
+        "write_file",
+        "replace_in_file"
+      ],
+      "support_status": "supported",
+      "input_hash": "71e8aa7768a8adf62fe5d1507a205ea984b1d6379827137314e56fb393f2f35b",
+      "hidden_hash": "d0d2adf87b3e27795fc4a05cf4245a7676c16662a0a3a768eb957f12af075cb6",
+      "flags": [
+        {
+          "code": "x86_only_grader",
+          "severity": "warning",
+          "message": "Grading needs the x86_64 SWE-PolyBench harness; verify on the Nebius VM."
+        },
+        {
+          "code": "contamination_note",
+          "severity": "info",
+          "message": "SWE-PolyBench maintainers note (2026-11-24) that some submissions match reference patches; public-repo history may be in training data."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 760, projected 41,952, devstral-small-2: prompt 764, projected 41,956).",
+          "proposed_action": "Review whether the limit is adequate; report context_limit outcomes."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 40,
+        "time_limit_s": 1800,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "M08",
+      "category": "maintenance",
+      "subtask": "issue_fix",
+      "mode": "edit_agent",
+      "source": {
+        "name": "swe_polybench",
+        "dataset": "AmazonScience/SWE-PolyBench",
+        "url": "https://huggingface.co/datasets/AmazonScience/SWE-PolyBench",
+        "version": "d56445f9940eae4e9d2974ec66820c2f1d7754e6",
+        "config": null,
+        "split": "test",
+        "position": 193,
+        "native_id": "sveltejs__svelte-467",
+        "record_sha256": "f1ecd0031159e4b60fc866569a46018dbe8e0ba6c673fe76f6a6d49ecb236e87",
+        "file": "test.csv",
+        "file_sha256": "17ad661b20e9af1e2067fbbc2e2658a21137d56693570d1d07f966d8bc0408b7",
+        "evaluator": "amazon-science/SWE-PolyBench@87ffc60c120693683954d5cb45406b260c33de11"
+      },
+      "repository": {
+        "url": "https://github.com/sveltejs/svelte.git",
+        "commit": "92444ca0e11ff25a702eb5d5646709d02889c30e"
+      },
+      "prompt_builder": "issue_fix_v1",
+      "grader": "polybench_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search",
+        "write_file",
+        "replace_in_file"
+      ],
+      "support_status": "supported",
+      "input_hash": "05e4615915f98fc4d65ccae9b8f08a2962fc2e0d511026f5434efad612757a2b",
+      "hidden_hash": "4fb185fe4e50dc917d57071d93a97e28e275754aecdb3b43d5b88dbaf170116f",
+      "flags": [
+        {
+          "code": "prebuilt_image_missing",
+          "severity": "warning",
+          "message": "ghcr.io/timesler/swe-polybench.eval.x86_64.sveltejs__svelte-467:v1.1 is not published on GHCR; the harness must build it from the dataset Dockerfile (FROM polybench_<lang>_base) on the VM, which takes extra CPU time and disk.",
+          "proposed_action": "Build it during the weights download; if the build fails, propose a replacement instance."
+        },
+        {
+          "code": "x86_only_grader",
+          "severity": "warning",
+          "message": "Grading needs the x86_64 SWE-PolyBench harness; verify on the Nebius VM."
+        },
+        {
+          "code": "contamination_note",
+          "severity": "info",
+          "message": "SWE-PolyBench maintainers note (2026-11-24) that some submissions match reference patches; public-repo history may be in training data."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 977, projected 42,169, devstral-small-2: prompt 1,009, projected 42,201).",
+          "proposed_action": "Review whether the limit is adequate; report context_limit outcomes."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 40,
+        "time_limit_s": 1800,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "M09",
+      "category": "maintenance",
+      "subtask": "test_generation",
+      "mode": "single",
+      "source": {
+        "name": "swt_bench",
+        "dataset": "eth-sri/SWT-bench_Verified_bm25_27k_zsp",
+        "url": "https://huggingface.co/datasets/eth-sri/SWT-bench_Verified_bm25_27k_zsp",
+        "version": "70675e4c5e43093a3e5e60cf6128f9757471ab40",
+        "config": null,
+        "split": "test",
+        "position": 9,
+        "native_id": "astropy__astropy-14309",
+        "record_sha256": "112dde52b3596a79f905df8fc39742dc6d80dcf147e778781a8e453569d96770",
+        "file": "data/test-00000-of-00001.parquet",
+        "file_sha256": "136d5d31374205048b76914810ab7bae90f2be40fe7f0d14138487beecb58ff7",
+        "evaluator": "logic-star-ai/swt-bench@be12d4c8e7a5315a6bd60b0cad72736e96a4af3e"
+      },
+      "repository": {
+        "url": "https://github.com/astropy/astropy.git",
+        "commit": "cdb66059a2feb44ee49021874605ba90801f9986"
+      },
+      "prompt_builder": "swt_zsp_v1",
+      "grader": "swtbench_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "00dacc962bcfaa420d774fe36541146a1858503add444185a16f2a7bec994c9f",
+      "hidden_hash": "91874b93f2e904a04ddb523c3ac024c971179773fdcfd25bff22fb18c90488a0",
+      "flags": [
+        {
+          "code": "x86_only_grader",
+          "severity": "warning",
+          "message": "Grading needs the x86_64 SWT-bench harness (images built locally by the harness); verify on the Nebius VM."
+        },
+        {
+          "code": "field_naming",
+          "severity": "info",
+          "message": "In SWT-bench datasets `patch` is the gold TEST patch and `test_patch` is the CODE fix (reverse of SWE-bench)."
+        }
+      ],
+      "limits": {
+        "context_tokens": 40960,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "adaptation": {
+        "approved": true,
+        "limits": {
+          "context_tokens": 40960
+        },
+        "reason": "SWT-bench bm25_27k zero-shot-plus prompt is ~28.6K tokens (M10: ~35.2K) plus 4-8K output; same raised limit for every model."
+      }
+    },
+    {
+      "pilot_id": "M10",
+      "category": "maintenance",
+      "subtask": "test_generation",
+      "mode": "single",
+      "source": {
+        "name": "swt_bench",
+        "dataset": "eth-sri/SWT-bench_Verified_bm25_27k_zsp",
+        "url": "https://huggingface.co/datasets/eth-sri/SWT-bench_Verified_bm25_27k_zsp",
+        "version": "70675e4c5e43093a3e5e60cf6128f9757471ab40",
+        "config": null,
+        "split": "test",
+        "position": 61,
+        "native_id": "django__django-12050",
+        "record_sha256": "149b0ad2dccc3bf647471576a5df2b3f4ecb7555f4b43757a2c2b52633b51643",
+        "file": "data/test-00000-of-00001.parquet",
+        "file_sha256": "136d5d31374205048b76914810ab7bae90f2be40fe7f0d14138487beecb58ff7",
+        "evaluator": "logic-star-ai/swt-bench@be12d4c8e7a5315a6bd60b0cad72736e96a4af3e"
+      },
+      "repository": {
+        "url": "https://github.com/django/django.git",
+        "commit": "b93a0e34d9b9b99d41103782b7e7aeabf47517e3"
+      },
+      "prompt_builder": "swt_zsp_v1",
+      "grader": "swtbench_v1",
+      "allowed_tools": [],
+      "support_status": "supported",
+      "input_hash": "80a4d87ad41bc5c95581db9a2fd42958d078a43aaf83fe885156fc0a627d7ded",
+      "hidden_hash": "1086cb553cd7ead2d68c26727ccce0d979e8d723679f265ee9f7c2e3e4ad2ab6",
+      "flags": [
+        {
+          "code": "x86_only_grader",
+          "severity": "warning",
+          "message": "Grading needs the x86_64 SWT-bench harness (images built locally by the harness); verify on the Nebius VM."
+        },
+        {
+          "code": "field_naming",
+          "severity": "info",
+          "message": "In SWT-bench datasets `patch` is the gold TEST patch and `test_patch` is the CODE fix (reverse of SWE-bench)."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 40,960 tokens (qwen3.5-9b: prompt 35,191, projected 43,383, devstral-small-2: prompt 34,701, projected 42,893).",
+          "proposed_action": "The SWT-bench bm25_27k prompt alone exceeds 16,384 tokens (and 32,768 for M10 once output is reserved). Proposal: set context_tokens=40960 for this case for every model (both models support far more; the vLLM server max_model_len is 40960). Alternative: swap in the same instance from a shorter-retrieval SWT-bench variant."
+        }
+      ],
+      "limits": {
+        "context_tokens": 40960,
+        "max_output_tokens": 8192,
+        "max_turns": 1,
+        "time_limit_s": 600,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "adaptation": {
+        "approved": true,
+        "limits": {
+          "context_tokens": 40960
+        },
+        "reason": "As M09."
+      }
+    },
+    {
+      "pilot_id": "A01",
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "mode": "bfcl",
+      "source": {
+        "name": "bfcl",
+        "dataset": "BFCL v4 multi-turn (bundled in bfcl-eval wheel)",
+        "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+        "version": "2026.3.23",
+        "config": "multi_turn_base",
+        "split": null,
+        "position": 3,
+        "native_id": "multi_turn_base_3",
+        "record_sha256": "cf8d3c3e9bf4c6857f3f4c13b31e96b5a5eb6e8d9f1cd8e80d0e42f118249785",
+        "file": "BFCL_v4_multi_turn_base.json",
+        "file_sha256": "1a21a995d06fd6f20ba55de7bced30ef953ec35e998f502ec2ecf4d66ef1c43a",
+        "evaluator": "bfcl-eval==2026.3.23 multi_turn_checker (same wheel as the data)"
+      },
+      "repository": null,
+      "prompt_builder": "bfcl_fc_v1",
+      "grader": "bfcl_v1",
+      "allowed_tools": [
+        "<bfcl function docs>"
+      ],
+      "support_status": "supported",
+      "input_hash": "9afe55703690897dc1e96d940516b3af3a89de0d4025058d56839d771f9bdbac",
+      "hidden_hash": "05511b37d5ee814ad87934f9e06d58fc551d7d2cf4c27bc0e6e25464a9a75afb",
+      "flags": [
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 3,625, projected 16,617, devstral-small-2: prompt 3,628, projected 16,620).",
+          "proposed_action": "Long-context BFCL scenarios return large tool outputs. Proposal: keep 16,384 and report any context_limit stop as a measured outcome, or raise to 32768 for A08 only."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 21,
+        "time_limit_s": 900,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "A02",
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "mode": "bfcl",
+      "source": {
+        "name": "bfcl",
+        "dataset": "BFCL v4 multi-turn (bundled in bfcl-eval wheel)",
+        "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+        "version": "2026.3.23",
+        "config": "multi_turn_base",
+        "split": null,
+        "position": 27,
+        "native_id": "multi_turn_base_27",
+        "record_sha256": "9cde34fe032d9dfff5c8b135425cc78d7afa610198063bc3d586a6325043210a",
+        "file": "BFCL_v4_multi_turn_base.json",
+        "file_sha256": "1a21a995d06fd6f20ba55de7bced30ef953ec35e998f502ec2ecf4d66ef1c43a",
+        "evaluator": "bfcl-eval==2026.3.23 multi_turn_checker (same wheel as the data)"
+      },
+      "repository": null,
+      "prompt_builder": "bfcl_fc_v1",
+      "grader": "bfcl_v1",
+      "allowed_tools": [
+        "<bfcl function docs>"
+      ],
+      "support_status": "supported",
+      "input_hash": "ecdc73c8fa7221acd1b0c7b5191a817782faaa0ca6ac1a4e011e53a0f95a6666",
+      "hidden_hash": "9d405bf41f4512447ef5e1535439a36323c9bb8a5ef6c01755eeaf1bd6e949fa",
+      "flags": [
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 5,441, projected 18,433, devstral-small-2: prompt 5,450, projected 18,442).",
+          "proposed_action": "Long-context BFCL scenarios return large tool outputs. Proposal: keep 16,384 and report any context_limit stop as a measured outcome, or raise to 32768 for A08 only."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 21,
+        "time_limit_s": 900,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "A03",
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "mode": "bfcl",
+      "source": {
+        "name": "bfcl",
+        "dataset": "BFCL v4 multi-turn (bundled in bfcl-eval wheel)",
+        "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+        "version": "2026.3.23",
+        "config": "multi_turn_base",
+        "split": null,
+        "position": 81,
+        "native_id": "multi_turn_base_81",
+        "record_sha256": "d58c75bea6bac761f878392c32339cf58229376e1e2852b1d5017626f1758f6f",
+        "file": "BFCL_v4_multi_turn_base.json",
+        "file_sha256": "1a21a995d06fd6f20ba55de7bced30ef953ec35e998f502ec2ecf4d66ef1c43a",
+        "evaluator": "bfcl-eval==2026.3.23 multi_turn_checker (same wheel as the data)"
+      },
+      "repository": null,
+      "prompt_builder": "bfcl_fc_v1",
+      "grader": "bfcl_v1",
+      "allowed_tools": [
+        "<bfcl function docs>"
+      ],
+      "support_status": "supported",
+      "input_hash": "c58852bfa77b7318d817df51a1ba64223985ed2767f91e66a7c64a90ca1e03b6",
+      "hidden_hash": "60f83ac84ef45e2ba3369a09f782fbee84630118923971223ef80e91d76c9803",
+      "flags": [
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 7,897, projected 20,889, devstral-small-2: prompt 7,987, projected 20,979).",
+          "proposed_action": "Long-context BFCL scenarios return large tool outputs. Proposal: keep 16,384 and report any context_limit stop as a measured outcome, or raise to 32768 for A08 only."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 21,
+        "time_limit_s": 900,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "A04",
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "mode": "bfcl",
+      "source": {
+        "name": "bfcl",
+        "dataset": "BFCL v4 multi-turn (bundled in bfcl-eval wheel)",
+        "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+        "version": "2026.3.23",
+        "config": "multi_turn_miss_param",
+        "split": null,
+        "position": 6,
+        "native_id": "multi_turn_miss_param_6",
+        "record_sha256": "045cb954d1cfdc589153a7f6c970fa062453388e1e5a6db56324c61ff50e9790",
+        "file": "BFCL_v4_multi_turn_miss_param.json",
+        "file_sha256": "f0c66dda3795f5f53e3e1c0cc8ba0246b6761c8f58bdba8317203bf451ab8838",
+        "evaluator": "bfcl-eval==2026.3.23 multi_turn_checker (same wheel as the data)"
+      },
+      "repository": null,
+      "prompt_builder": "bfcl_fc_v1",
+      "grader": "bfcl_v1",
+      "allowed_tools": [
+        "<bfcl function docs>"
+      ],
+      "support_status": "supported",
+      "input_hash": "27432164d16f0071090b4f4df7e4b96ca0212924a5811a386d01debcc0c9ee44",
+      "hidden_hash": "1543a9c4902fba6b90c88e6f0861abbc086ccc6ac86fef0738505802adab5b43",
+      "flags": [
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 3,630, projected 16,622, devstral-small-2: prompt 3,635, projected 16,627).",
+          "proposed_action": "Long-context BFCL scenarios return large tool outputs. Proposal: keep 16,384 and report any context_limit stop as a measured outcome, or raise to 32768 for A08 only."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 21,
+        "time_limit_s": 900,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "A05",
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "mode": "bfcl",
+      "source": {
+        "name": "bfcl",
+        "dataset": "BFCL v4 multi-turn (bundled in bfcl-eval wheel)",
+        "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+        "version": "2026.3.23",
+        "config": "multi_turn_miss_param",
+        "split": null,
+        "position": 42,
+        "native_id": "multi_turn_miss_param_42",
+        "record_sha256": "2d9fc16c4b6fab071d7b516046db5cf02644ccf85904da6a251518077b60b878",
+        "file": "BFCL_v4_multi_turn_miss_param.json",
+        "file_sha256": "f0c66dda3795f5f53e3e1c0cc8ba0246b6761c8f58bdba8317203bf451ab8838",
+        "evaluator": "bfcl-eval==2026.3.23 multi_turn_checker (same wheel as the data)"
+      },
+      "repository": null,
+      "prompt_builder": "bfcl_fc_v1",
+      "grader": "bfcl_v1",
+      "allowed_tools": [
+        "<bfcl function docs>"
+      ],
+      "support_status": "supported",
+      "input_hash": "fae5aab024ca0a822e5719edc8f86d04560ee0f91a29d81671fa0a6f6ccd28e7",
+      "hidden_hash": "e6ebd92e9cb406e19039908be1331db4bfa3dead6e2b397b7de71896e2764bed",
+      "flags": [
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 6,496, projected 19,488, devstral-small-2: prompt 6,492, projected 19,484).",
+          "proposed_action": "Long-context BFCL scenarios return large tool outputs. Proposal: keep 16,384 and report any context_limit stop as a measured outcome, or raise to 32768 for A08 only."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 21,
+        "time_limit_s": 900,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "A06",
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "mode": "bfcl",
+      "source": {
+        "name": "bfcl",
+        "dataset": "BFCL v4 multi-turn (bundled in bfcl-eval wheel)",
+        "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+        "version": "2026.3.23",
+        "config": "multi_turn_miss_func",
+        "split": null,
+        "position": 8,
+        "native_id": "multi_turn_miss_func_8",
+        "record_sha256": "8ae5e29512056951ee8c093e9896ed1e6531b69b6d4d818181a613c7162b98fb",
+        "file": "BFCL_v4_multi_turn_miss_func.json",
+        "file_sha256": "87d28ce10e37d864b72de85d5732eef2a867b241d6c1c99b4ae682c9e3ea921c",
+        "evaluator": "bfcl-eval==2026.3.23 multi_turn_checker (same wheel as the data)"
+      },
+      "repository": null,
+      "prompt_builder": "bfcl_fc_v1",
+      "grader": "bfcl_v1",
+      "allowed_tools": [
+        "<bfcl function docs>"
+      ],
+      "support_status": "supported",
+      "input_hash": "a5dc45078ca34ef806cba7912802b8193498126c96db5b4229e307a0a74a7353",
+      "hidden_hash": "c33bf3d2c848011fee90694ab5e9cbc093552d8d284d4f4309fb59cbb844905b",
+      "flags": [
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 6,128, projected 19,120, devstral-small-2: prompt 6,158, projected 19,150).",
+          "proposed_action": "Long-context BFCL scenarios return large tool outputs. Proposal: keep 16,384 and report any context_limit stop as a measured outcome, or raise to 32768 for A08 only."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 21,
+        "time_limit_s": 900,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "A07",
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "mode": "bfcl",
+      "source": {
+        "name": "bfcl",
+        "dataset": "BFCL v4 multi-turn (bundled in bfcl-eval wheel)",
+        "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+        "version": "2026.3.23",
+        "config": "multi_turn_miss_func",
+        "split": null,
+        "position": 57,
+        "native_id": "multi_turn_miss_func_57",
+        "record_sha256": "90020ada6472e1fc728a8f4e62eaa2e3f4f98296f5f76b16fe02a15ec70aea4d",
+        "file": "BFCL_v4_multi_turn_miss_func.json",
+        "file_sha256": "87d28ce10e37d864b72de85d5732eef2a867b241d6c1c99b4ae682c9e3ea921c",
+        "evaluator": "bfcl-eval==2026.3.23 multi_turn_checker (same wheel as the data)"
+      },
+      "repository": null,
+      "prompt_builder": "bfcl_fc_v1",
+      "grader": "bfcl_v1",
+      "allowed_tools": [
+        "<bfcl function docs>"
+      ],
+      "support_status": "supported",
+      "input_hash": "240d15db7afee30a6f7901013faee9a6a9c4a8e596de8c2ca6a53fddd0ddc09c",
+      "hidden_hash": "efc5bc7485dd9f6319bac6f3b379ed2d76761f830716f4de97fa353c0924a694",
+      "flags": [
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 7,664, projected 20,656, devstral-small-2: prompt 7,743, projected 20,735).",
+          "proposed_action": "Long-context BFCL scenarios return large tool outputs. Proposal: keep 16,384 and report any context_limit stop as a measured outcome, or raise to 32768 for A08 only."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 21,
+        "time_limit_s": 900,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "A08",
+      "category": "agentic",
+      "subtask": "bfcl_multi_turn",
+      "mode": "bfcl",
+      "source": {
+        "name": "bfcl",
+        "dataset": "BFCL v4 multi-turn (bundled in bfcl-eval wheel)",
+        "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+        "version": "2026.3.23",
+        "config": "multi_turn_long_context",
+        "split": null,
+        "position": 13,
+        "native_id": "multi_turn_long_context_13",
+        "record_sha256": "7bfc402b3aa12255b7b9d7cfebe28e8ea46ffb163bf4d4b50506f220034e0c95",
+        "file": "BFCL_v4_multi_turn_long_context.json",
+        "file_sha256": "78c3268c5cc8e97c0f4ec6c811b3b9a2bba14323b1830b7a874b06d822749324",
+        "evaluator": "bfcl-eval==2026.3.23 multi_turn_checker (same wheel as the data)"
+      },
+      "repository": null,
+      "prompt_builder": "bfcl_fc_v1",
+      "grader": "bfcl_v1",
+      "allowed_tools": [
+        "<bfcl function docs>"
+      ],
+      "support_status": "supported",
+      "input_hash": "67cc3f1af541fb6878bd905cde2ab18f4678b321e4fc573787a5e342fce326e1",
+      "hidden_hash": "34000a1bad412fb3629fe13c147f6f0d4e17752b5eff441cd62d8f9f71971bd6",
+      "flags": [
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 16,384 tokens (qwen3.5-9b: prompt 6,468, projected 19,460, devstral-small-2: prompt 6,500, projected 19,492).",
+          "proposed_action": "Long-context BFCL scenarios return large tool outputs. Proposal: keep 16,384 and report any context_limit stop as a measured outcome, or raise to 32768 for A08 only."
+        }
+      ],
+      "limits": {
+        "context_tokens": 16384,
+        "max_output_tokens": 8192,
+        "max_turns": 21,
+        "time_limit_s": 900,
+        "wrap_up_reserve_tokens": 2048
+      }
+    },
+    {
+      "pilot_id": "A09",
+      "category": "agentic",
+      "subtask": "repo_translation",
+      "mode": "translate_agent",
+      "source": {
+        "name": "repotransbench",
+        "dataset": "RepoTransBench v1.0 release (projects.tar.gz)",
+        "url": "https://github.com/DeepSoftwareAnalytics/RepoTransBench/releases/tag/v1.0",
+        "version": "b0d1e0e2e8d1d49fd693e0119068f2fd69e978fe6bf362c3d0a97dc794e25675",
+        "config": "Python->Java",
+        "split": null,
+        "position": 0,
+        "native_id": "7ossam81_EvoloPy",
+        "record_sha256": "dc2a557ac680f6b98135a52b39c4aba2fa9f9c7579d9e023ee4bcbe036f4ff1b",
+        "file": "projects.tar.gz",
+        "file_sha256": null
+      },
+      "repository": null,
+      "prompt_builder": "repo_translation_v1",
+      "grader": "repotrans_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search",
+        "write_file",
+        "replace_in_file",
+        "run_build"
+      ],
+      "support_status": "supported",
+      "input_hash": "d03268db874c572db8c5ccce73ba445870ba04ad3a4f8a3a2b13f485a59fecd8",
+      "hidden_hash": "96983be81209251c2f2204f9fd3dd609a3f398d26cbc0f38c43b4e056d5e253e",
+      "flags": [
+        {
+          "code": "no_reference_translation",
+          "severity": "warning",
+          "message": "RepoTransBench has no reference Java translation, so the grader can only be verified negatively (an empty translation must fail)."
+        },
+        {
+          "code": "maven_network_step",
+          "severity": "info",
+          "message": "Maven dependency download needs network; it runs as a separate dependency-only container step, and the tests then run offline."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 32,768 tokens (qwen3.5-9b: prompt 727, projected 86,919, devstral-small-2: prompt 727, projected 86,919).",
+          "proposed_action": "A whole-repository translation agent loop will accumulate file contents and edits well past 16,384 tokens. Proposal: context_tokens=32768 for A09-A10 for every model. Otherwise context exhaustion will be the expected outcome, reported as context_limit."
+        }
+      ],
+      "limits": {
+        "context_tokens": 32768,
+        "max_output_tokens": 8192,
+        "max_turns": 60,
+        "time_limit_s": 3600,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "adaptation": {
+        "approved": true,
+        "limits": {
+          "context_tokens": 32768
+        },
+        "reason": "Repository translation history grows beyond 16,384 tokens; same raised limit for every model."
+      }
+    },
+    {
+      "pilot_id": "A10",
+      "category": "agentic",
+      "subtask": "repo_translation",
+      "mode": "translate_agent",
+      "source": {
+        "name": "repotransbench",
+        "dataset": "RepoTransBench v1.0 release (projects.tar.gz)",
+        "url": "https://github.com/DeepSoftwareAnalytics/RepoTransBench/releases/tag/v1.0",
+        "version": "b0d1e0e2e8d1d49fd693e0119068f2fd69e978fe6bf362c3d0a97dc794e25675",
+        "config": "Python->Java",
+        "split": null,
+        "position": 1,
+        "native_id": "AndrewRPorter_yahoo-historical",
+        "record_sha256": "5cc8b8247e260ee0bf6cc42e9dd343d170c2b2f8635b5f71621ee6cb0904f147",
+        "file": "projects.tar.gz",
+        "file_sha256": null
+      },
+      "repository": null,
+      "prompt_builder": "repo_translation_v1",
+      "grader": "repotrans_v1",
+      "allowed_tools": [
+        "list_dir",
+        "read_file",
+        "search",
+        "write_file",
+        "replace_in_file",
+        "run_build"
+      ],
+      "support_status": "supported",
+      "input_hash": "c395ad2b22ba8fb1b22d36dea5c8a64051efc1d948f26f2e1e5f50c82de67704",
+      "hidden_hash": "0f5b02b3510e32d7416cf1c8b339d1f3174c708c4c1a6d19cc668125e9607515",
+      "flags": [
+        {
+          "code": "sort_order_ambiguity",
+          "severity": "decision",
+          "message": "Codepoint order (Python sorted / LC_ALL=C ls) gives 'AndrewRPorter_yahoo-historical' at position 1; case-insensitive alphabetical order gives 'aadhithya_rajiniPP'. Using codepoint order.",
+          "proposed_action": "Confirm codepoint order or switch to case-insensitive order before freezing."
+        },
+        {
+          "code": "no_reference_translation",
+          "severity": "warning",
+          "message": "RepoTransBench has no reference Java translation, so the grader can only be verified negatively (an empty translation must fail)."
+        },
+        {
+          "code": "maven_network_step",
+          "severity": "info",
+          "message": "Maven dependency download needs network; it runs as a separate dependency-only container step, and the tests then run offline."
+        },
+        {
+          "code": "context_risk",
+          "severity": "warning",
+          "message": "Context check vs 32,768 tokens (qwen3.5-9b: prompt 727, projected 86,919, devstral-small-2: prompt 727, projected 86,919).",
+          "proposed_action": "A whole-repository translation agent loop will accumulate file contents and edits well past 16,384 tokens. Proposal: context_tokens=32768 for A09-A10 for every model. Otherwise context exhaustion will be the expected outcome, reported as context_limit."
+        }
+      ],
+      "limits": {
+        "context_tokens": 32768,
+        "max_output_tokens": 8192,
+        "max_turns": 60,
+        "time_limit_s": 3600,
+        "wrap_up_reserve_tokens": 2048
+      },
+      "adaptation": {
+        "approved": true,
+        "limits": {
+          "context_tokens": 32768
+        },
+        "reason": "As A09."
+      }
+    }
+  ],
+  "manifest_sha256": "bc53fa0eb682919c37f6d1c8d22454005862118d5b34caf4228da064423c8db9"
+}

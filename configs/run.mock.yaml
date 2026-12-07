@@ -1,0 +1,16 @@
+# Overlay for the offline MOCK pilot (merged on run.default.yaml by `cbench mock-run`).
+# Paths/endpoint are filled in at runtime from the generated fixtures and in-process mock server.
+endpoint:
+  request_timeout_s: 30
+infra_retries: 2
+sandbox:
+  kind: auto            # docker if available, else local rlimit sandbox
+  memory: 1g
+  cpus: "1"
+limits:
+  max_output_tokens: 1024
+budget:
+  run_spend_limit_usd: null
+telemetry:
+  gpu_sample_interval_s: 1
+  vllm_metrics_interval_s: 1

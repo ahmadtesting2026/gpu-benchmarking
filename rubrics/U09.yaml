@@ -1,0 +1,11 @@
+pilot_id: U09
+status: approved
+pass_threshold: 0.6
+question_summary: torchvision transforms module documentation with examples
+items:
+  - {id: F1, kind: required_fact, weight: 2, text: "Explains that torchvision.transforms (and transforms.v2) provide image transformations/augmentations, composable with Compose.", auto_keywords: [["Compose"]]}
+  - {id: F2, kind: required_fact, weight: 2, text: "Gives a correct runnable example pipeline (e.g. RandomResizedCrop / RandomHorizontalFlip / Normalize) applied to an image or tensor.", auto_keywords: [["Normalize", "RandomResizedCrop", "RandomHorizontalFlip"]]}
+  - {id: F3, kind: required_fact, weight: 2, text: "States supported inputs: PIL images and tensors of shape (C, H, W), batched (N, C, H, W) supported.", auto_keywords: [["PIL"], ["C, H, W", "(C,H,W)", "C x H x W"]]}
+  - {id: F4, kind: required_fact, weight: 1, text: "Covers dtype/value-range expectations (uint8 0-255 vs float 0-1) or conversion functions.", auto_keywords: [["dtype", "float"]]}
+  - {id: F5, kind: required_fact, weight: 1, text: "Mentions the functional API (torchvision.transforms.functional) for deterministic/fine-grained control.", auto_keywords: [["functional"]]}
+  - {id: C1, kind: correctness, weight: 1, text: "Names only transforms/functions that exist in the repository at this commit.", auto_keywords: []}

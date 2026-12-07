@@ -1,0 +1,361 @@
+{
+  "generated_at": "2026-12-06T05:16:28.605+00:00",
+  "a": "mock-model",
+  "b": "mock-model",
+  "run_a": "mock-pilot",
+  "run_b": "mock-pilot",
+  "mock": true,
+  "manifest_sha256": "0edd77fde410c207654a1113f04699f0359f34745d1deb2ef0be57c01a248c8b",
+  "paired": {
+    "both_pass": 18,
+    "a_only": 0,
+    "b_only": 0,
+    "both_fail": 11,
+    "not_comparable": 11
+  },
+  "by_category": {
+    "understanding": {
+      "both_pass": 0,
+      "a_only": 0,
+      "b_only": 0,
+      "both_fail": 0,
+      "not_comparable": 10
+    },
+    "generation": {
+      "both_pass": 6,
+      "a_only": 0,
+      "b_only": 0,
+      "both_fail": 4,
+      "not_comparable": 0
+    },
+    "maintenance": {
+      "both_pass": 5,
+      "a_only": 0,
+      "b_only": 0,
+      "both_fail": 5,
+      "not_comparable": 0
+    },
+    "agentic": {
+      "both_pass": 7,
+      "a_only": 0,
+      "b_only": 0,
+      "both_fail": 2,
+      "not_comparable": 1
+    }
+  },
+  "cases": [
+    {
+      "pilot_id": "A01",
+      "category": "agentic",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "A02",
+      "category": "agentic",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "A03",
+      "category": "agentic",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "A04",
+      "category": "agentic",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "A05",
+      "category": "agentic",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "A06",
+      "category": "agentic",
+      "a": "fail_model",
+      "b": "fail_model",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "A07",
+      "category": "agentic",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "A08",
+      "category": "agentic",
+      "a": "fail_model",
+      "b": "fail_model",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "A09",
+      "category": "agentic",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "A10",
+      "category": "agentic",
+      "a": "infra_failure",
+      "b": "infra_failure",
+      "pair": "not_comparable"
+    },
+    {
+      "pilot_id": "G01",
+      "category": "generation",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "G02",
+      "category": "generation",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "G03",
+      "category": "generation",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "G04",
+      "category": "generation",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "G05",
+      "category": "generation",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "G06",
+      "category": "generation",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "G07",
+      "category": "generation",
+      "a": "fail_model",
+      "b": "fail_model",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "G08",
+      "category": "generation",
+      "a": "fail_model",
+      "b": "fail_model",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "G09",
+      "category": "generation",
+      "a": "fail_model",
+      "b": "fail_model",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "G10",
+      "category": "generation",
+      "a": "fail_model",
+      "b": "fail_model",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "M01",
+      "category": "maintenance",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "M02",
+      "category": "maintenance",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "M03",
+      "category": "maintenance",
+      "a": "fail_model",
+      "b": "fail_model",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "M04",
+      "category": "maintenance",
+      "a": "fail_model",
+      "b": "fail_model",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "M05",
+      "category": "maintenance",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "M06",
+      "category": "maintenance",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "M07",
+      "category": "maintenance",
+      "a": "pass",
+      "b": "pass",
+      "pair": "both_pass"
+    },
+    {
+      "pilot_id": "M08",
+      "category": "maintenance",
+      "a": "fail_model",
+      "b": "fail_model",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "M09",
+      "category": "maintenance",
+      "a": "unsupported",
+      "b": "unsupported",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "M10",
+      "category": "maintenance",
+      "a": "fail_model",
+      "b": "fail_model",
+      "pair": "both_fail"
+    },
+    {
+      "pilot_id": "U01",
+      "category": "understanding",
+      "a": "pending_manual",
+      "b": "pending_manual",
+      "pair": "not_comparable"
+    },
+    {
+      "pilot_id": "U02",
+      "category": "understanding",
+      "a": "pending_manual",
+      "b": "pending_manual",
+      "pair": "not_comparable"
+    },
+    {
+      "pilot_id": "U03",
+      "category": "understanding",
+      "a": "pending_manual",
+      "b": "pending_manual",
+      "pair": "not_comparable"
+    },
+    {
+      "pilot_id": "U04",
+      "category": "understanding",
+      "a": "pending_manual",
+      "b": "pending_manual",
+      "pair": "not_comparable"
+    },
+    {
+      "pilot_id": "U05",
+      "category": "understanding",
+      "a": "pending_manual",
+      "b": "pending_manual",
+      "pair": "not_comparable"
+    },
+    {
+      "pilot_id": "U06",
+      "category": "understanding",
+      "a": "pending_manual",
+      "b": "pending_manual",
+      "pair": "not_comparable"
+    },
+    {
+      "pilot_id": "U07",
+      "category": "understanding",
+      "a": "pending_manual",
+      "b": "pending_manual",
+      "pair": "not_comparable"
+    },
+    {
+      "pilot_id": "U08",
+      "category": "understanding",
+      "a": "pending_manual",
+      "b": "pending_manual",
+      "pair": "not_comparable"
+    },
+    {
+      "pilot_id": "U09",
+      "category": "understanding",
+      "a": "pending_manual",
+      "b": "pending_manual",
+      "pair": "not_comparable"
+    },
+    {
+      "pilot_id": "U10",
+      "category": "understanding",
+      "a": "pending_manual",
+      "b": "pending_manual",
+      "pair": "not_comparable"
+    }
+  ],
+  "changed": [],
+  "cost": {
+    "a": {
+      "model": "mock-model",
+      "gross_usd": 0.006,
+      "net_usd": 0.0,
+      "assigned_gpu_hours": 0.0072,
+      "passes": 18,
+      "cost_per_success_usd": 0.0003333333333333333,
+      "pass_rate": 0.45,
+      "complete": true,
+      "pending_manual": 10,
+      "mock": true
+    },
+    "b": {
+      "model": "mock-model",
+      "gross_usd": 0.006,
+      "net_usd": 0.0,
+      "assigned_gpu_hours": 0.0072,
+      "passes": 18,
+      "cost_per_success_usd": 0.0003333333333333333,
+      "pass_rate": 0.45,
+      "complete": true,
+      "pending_manual": 10,
+      "mock": true
+    }
+  },
+  "cost_difference_usd": 0.0,
+  "forecast_vs_actual": null,
+  "notes": [
+    "One scored attempt per case: case-level differences include sampling noise; 10 cases per category cannot establish small differences.",
+    "Cases pending manual grading or with infrastructure failures are excluded from paired counts."
+  ]
+}

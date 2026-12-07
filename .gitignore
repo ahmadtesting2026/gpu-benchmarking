@@ -1,0 +1,25 @@
+# generated outputs
+results/
+reports/*
+!reports/sample_MOCK/
+!reports/READINESS.md
+!reports/readiness.json
+# data, caches, weights
+data/
+.hf_cache/
+*.safetensors
+*.gguf
+# secrets
+.env
+*.key
+*.pem
+nebius-*.json
+credentials*
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+configs/grading.local.yaml
+docs/nebius_console_screens/

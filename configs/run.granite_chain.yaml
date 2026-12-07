@@ -1,0 +1,8 @@
+# Extra config for a Granite chain run (used with EXTRA_CONFIGS). The manifest is chosen per chain by the launch script.
+# Per-step limits for the agent loop: Granite's 128K window; each step also has the task's own agent time cap.
+chain:
+  context_tokens: 120000
+  max_output_tokens: 16384
+  max_turns: 250
+limits_by_mode:
+  chain: {context_tokens: 120000, max_output_tokens: 16384, max_turns: 250, time_limit_s: 7200}

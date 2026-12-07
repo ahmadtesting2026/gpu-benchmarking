@@ -1,0 +1,16 @@
+# Planned main benchmark (per model). Only category counts are known; the full case-level
+# manifest (dataset breakdown, the 66 fresh cases) is not available in this repo, so no
+# dataset breakdown is invented. Projections scale by category.
+cases_by_category: {understanding: 150, generation: 154, maintenance: 98, agentic: 30}
+total: 432
+fresh_cases: {count: 66, categories: unknown, nearest_proxy: "category mean of measured pilot cases"}
+excluded: ["two multi-hour finalist tasks", "greenfield IDE exercise", "load testing"]
+agentic_mix_note: >
+  The pilot's agentic category is 8 BFCL interactions + 2 repository translations. The main
+  benchmark's 30 agentic cases have no published split, so low/high bounds assume an all-BFCL-like
+  or a translation-heavy mix (share below), and base uses the pilot mix.
+agentic_translation_share: {low: 0.0, base: 0.2, high: 0.5}
+concurrency: 1
+overhead:
+  startup_h: {low: 0.25, base: 0.4, high: 0.75}   # VM boot + weights + server load + smoke, added once per model
+  idle_fraction: {low: 0.03, base: 0.08, high: 0.15}

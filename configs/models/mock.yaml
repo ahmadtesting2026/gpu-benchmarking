@@ -1,0 +1,10 @@
+# MOCK model: the scripted mock endpoint. Not a model; never benchmark performance.
+id: mock-model
+display_name: MOCK endpoint (scripted)
+hf_repo: null
+revision: mock
+served_model_name: mock-model
+precision: {weights: n/a, compute_dtype: n/a, kv_cache_dtype: n/a}
+serving: {engine: mock, gpu: {type: none, count: 0}}
+reasoning: {mode: none, request_extra: {}}
+sampling: {temperature: 0.0}

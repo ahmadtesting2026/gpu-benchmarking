@@ -1,0 +1,10 @@
+pilot_id: U01
+status: approved
+pass_threshold: 0.6
+question_summary: Subclasses of qibo's QAOA class and their overridden/extended methods
+items:
+  - {id: F1, kind: required_fact, weight: 3, text: "Identifies FALQON as the (only) direct subclass of QAOA in the repository.", auto_keywords: [["FALQON"]]}
+  - {id: F2, kind: required_fact, weight: 2, text: "States that FALQON overrides minimize() with a feedback-based, layer-by-layer procedure (delta_t / max_layers), unlike QAOA's angle optimisation.", auto_keywords: [["minimize"], ["delta_t", "max_layers", "layer"]]}
+  - {id: F3, kind: required_fact, weight: 2, text: "Mentions the added evolution Hamiltonian built from the commutator of hamiltonian and mixer (evol_hamiltonian = 1j*(H@M - M@H)).", auto_keywords: [["evol_hamiltonian", "commutator"]]}
+  - {id: F4, kind: required_fact, weight: 1, text: "Notes FALQON calls the QAOA constructor (super().__init__) to inherit hamiltonian/mixer/solver setup.", auto_keywords: [["super", "__init__"]]}
+  - {id: C1, kind: correctness, weight: 1, text: "Locates the code correctly (src/qibo/models/variational.py) and invents no other QAOA subclasses.", auto_keywords: [["variational.py"]]}

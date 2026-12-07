@@ -1,0 +1,432 @@
+{
+  "generated_at": "2026-12-06T05:16:28.603+00:00",
+  "workload_source": "MOCK (not measured)",
+  "workload_run": "mock-pilot",
+  "cases": 432,
+  "cases_by_category": {
+    "understanding": 150,
+    "generation": 154,
+    "maintenance": 98,
+    "agentic": 30
+  },
+  "concurrency": 1,
+  "models": [
+    {
+      "name": "Granite 4.2 8B",
+      "checkpoint": "UNRESOLVED",
+      "checkpoint_resolved": false,
+      "site": "AI Farm",
+      "hardware": "1× H100",
+      "precision": "bf16 (assumed)",
+      "memory_fit": "likely (8B BF16 ~16 GB) — unconfirmed",
+      "model_hours": {
+        "low": 0.2618089833454419,
+        "base": 0.5120797228,
+        "high": 1.3100150262948858
+      },
+      "gpu_hours": {
+        "low": 0.2618089833454419,
+        "base": 0.5120797228,
+        "high": 1.3100150262948858
+      },
+      "rate": null,
+      "rate_symbol": "R_AIF_H100",
+      "rate_status": "missing_internal_rate",
+      "cost_usd": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "cost_formula": {
+        "low": "0.3 × R_AIF_H100",
+        "base": "0.5 × R_AIF_H100",
+        "high": "1.3 × R_AIF_H100"
+      },
+      "evidence": [
+        "analogy",
+        "assumption",
+        "assumption (workload not yet measured)"
+      ],
+      "notes": [
+        "similar size to the 9B pilot"
+      ]
+    },
+    {
+      "name": "Mellum 2.1 Thinking",
+      "checkpoint": "UNRESOLVED",
+      "checkpoint_resolved": false,
+      "site": "AI Farm",
+      "hardware": "1× H100",
+      "precision": "unknown",
+      "memory_fit": "unconfirmed (size not verified)",
+      "model_hours": {
+        "low": 0.2620376300072651,
+        "base": 0.5125798,
+        "high": 1.312900055356969
+      },
+      "gpu_hours": {
+        "low": 0.2620376300072651,
+        "base": 0.5125798,
+        "high": 1.312900055356969
+      },
+      "rate": null,
+      "rate_symbol": "R_AIF_H100",
+      "rate_status": "missing_internal_rate",
+      "cost_usd": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "cost_formula": {
+        "low": "0.3 × R_AIF_H100",
+        "base": "0.5 × R_AIF_H100",
+        "high": "1.3 × R_AIF_H100"
+      },
+      "evidence": [
+        "assumption",
+        "assumption (workload not yet measured)"
+      ],
+      "notes": [
+        "thinking model, like the pilot"
+      ]
+    },
+    {
+      "name": "Devstral Small 2",
+      "checkpoint": "mistralai/Devstral-Small-2-24B-Instruct-2512@d9ff3a2e",
+      "checkpoint_resolved": true,
+      "site": "AI Farm",
+      "hardware": "1× H100",
+      "precision": "fp8 weights (checkpoint-native)",
+      "memory_fit": "confirmed by size (25.8 GB FP8 on 80 GB); replace with pilot measurement if Devstral runs",
+      "model_hours": {
+        "low": 0.2619233066763535,
+        "base": 0.5125257376,
+        "high": 1.3117121022137583
+      },
+      "gpu_hours": {
+        "low": 0.2619233066763535,
+        "base": 0.5125257376,
+        "high": 1.3117121022137583
+      },
+      "rate": null,
+      "rate_symbol": "R_AIF_H100",
+      "rate_status": "missing_internal_rate",
+      "cost_usd": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "cost_formula": {
+        "low": "0.3 × R_AIF_H100",
+        "base": "0.5 × R_AIF_H100",
+        "high": "1.3 × R_AIF_H100"
+      },
+      "evidence": [
+        "analogy",
+        "assumption",
+        "assumption (workload not yet measured)"
+      ],
+      "notes": [
+        "24B FP8 vs 9B BF16 decode on one H100",
+        "instruct model, no thinking trace"
+      ]
+    },
+    {
+      "name": "Llama 3.3 70B",
+      "checkpoint": "meta-llama/Llama-3.3-70B-Instruct (revision to pin; gated licence)",
+      "checkpoint_resolved": true,
+      "site": "AI Farm",
+      "hardware": "4× H100",
+      "precision": "bf16 TP=4 (assumed)",
+      "memory_fit": "likely (141 GB BF16 on 320 GB) — unconfirmed",
+      "model_hours": {
+        "low": 0.2619995222302946,
+        "base": 0.512850112,
+        "high": 1.3144274236839544
+      },
+      "gpu_hours": {
+        "low": 1.0479980889211784,
+        "base": 2.051400448,
+        "high": 5.2577096947358175
+      },
+      "rate": null,
+      "rate_symbol": "R_AIF_H100",
+      "rate_status": "missing_internal_rate",
+      "cost_usd": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "cost_formula": {
+        "low": "1.0 × R_AIF_H100",
+        "base": "2.1 × R_AIF_H100",
+        "high": "5.3 × R_AIF_H100"
+      },
+      "evidence": [
+        "analogy",
+        "assumption",
+        "assumption (workload not yet measured)"
+      ],
+      "notes": []
+    },
+    {
+      "name": "Mistral Large 4",
+      "checkpoint": "UNRESOLVED",
+      "checkpoint_resolved": false,
+      "site": "AI Farm",
+      "hardware": "8× B300",
+      "precision": "unknown",
+      "memory_fit": "unconfirmed",
+      "model_hours": {
+        "low": 0.2618089833454419,
+        "base": 0.5129312056,
+        "high": 1.3164639147866015
+      },
+      "gpu_hours": {
+        "low": 2.094471866763535,
+        "base": 4.1034496448,
+        "high": 10.531711318292812
+      },
+      "rate": null,
+      "rate_symbol": "R_AIF_B300",
+      "rate_status": "missing_internal_rate",
+      "cost_usd": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "cost_formula": {
+        "low": "2.1 × R_AIF_B300",
+        "base": "4.1 × R_AIF_B300",
+        "high": "10.5 × R_AIF_B300"
+      },
+      "evidence": [
+        "assumption",
+        "assumption (workload not yet measured)"
+      ],
+      "notes": [
+        "hardware evidence weak: provisional range"
+      ]
+    },
+    {
+      "name": "Amazon Ergo",
+      "checkpoint": "UNRESOLVED",
+      "checkpoint_resolved": false,
+      "site": "AI Farm",
+      "hardware": "8× B300",
+      "precision": "unknown",
+      "memory_fit": "unconfirmed",
+      "model_hours": {
+        "low": 0.2619042527878682,
+        "base": 0.5131744864000001,
+        "high": 1.3185004058892487
+      },
+      "gpu_hours": {
+        "low": 2.0952340223029458,
+        "base": 4.105395891200001,
+        "high": 10.54800324711399
+      },
+      "rate": null,
+      "rate_symbol": "R_AIF_B300",
+      "rate_status": "missing_internal_rate",
+      "cost_usd": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "cost_formula": {
+        "low": "2.1 × R_AIF_B300",
+        "base": "4.1 × R_AIF_B300",
+        "high": "10.5 × R_AIF_B300"
+      },
+      "evidence": [
+        "assumption",
+        "assumption (workload not yet measured)"
+      ],
+      "notes": [
+        "hardware evidence weak: provisional range"
+      ]
+    },
+    {
+      "name": "Qwen3.5-9B",
+      "checkpoint": "Qwen/Qwen3.5-9B@c2022362",
+      "checkpoint_resolved": true,
+      "site": "Nebius",
+      "hardware": "1× H100",
+      "precision": "bf16",
+      "memory_fit": "confirmed by size (19.3 GB); pilot measurement replaces priors",
+      "model_hours": {
+        "low": 0.2623806,
+        "base": 0.5125798,
+        "high": 1.309675611111111
+      },
+      "gpu_hours": {
+        "low": 0.2623806,
+        "base": 0.5125798,
+        "high": 1.309675611111111
+      },
+      "rate": 0.79,
+      "rate_symbol": "R_NEB_H100",
+      "rate_status": "placeholder",
+      "cost_usd": {
+        "low": 0.20728067400000003,
+        "base": 0.40493804200000005,
+        "high": 1.0346437327777778
+      },
+      "cost_formula": null,
+      "evidence": [
+        "assumption (workload not yet measured)",
+        "measured"
+      ],
+      "notes": []
+    },
+    {
+      "name": "Qwen3-Coder-30B-A3B-Instruct",
+      "checkpoint": "Qwen/Qwen3-Coder-30B-A3B-Instruct (revision to pin)",
+      "checkpoint_resolved": true,
+      "site": "Nebius",
+      "hardware": "1× H100",
+      "precision": "bf16 (≈61 GB) or fp8 — choose; bf16 leaves limited KV-cache room",
+      "memory_fit": "unconfirmed at bf16 with 40K context",
+      "model_hours": {
+        "low": 0.2616565522375597,
+        "base": 0.5118769888,
+        "high": 1.3095398450376012
+      },
+      "gpu_hours": {
+        "low": 0.2616565522375597,
+        "base": 0.5118769888,
+        "high": 1.3095398450376012
+      },
+      "rate": 0.79,
+      "rate_symbol": "R_NEB_H100",
+      "rate_status": "placeholder",
+      "cost_usd": {
+        "low": 0.20670867626767217,
+        "base": 0.404382821152,
+        "high": 1.034536477579705
+      },
+      "cost_formula": null,
+      "evidence": [
+        "analogy",
+        "assumption",
+        "assumption (workload not yet measured)"
+      ],
+      "notes": [
+        "MoE with ~3B active params"
+      ]
+    },
+    {
+      "name": "GLM-5.3",
+      "checkpoint": "UNRESOLVED",
+      "checkpoint_resolved": false,
+      "site": "Nebius",
+      "hardware": "8× B300",
+      "precision": "unknown",
+      "memory_fit": "unconfirmed",
+      "model_hours": {
+        "low": 0.2621900611151473,
+        "base": 0.5139313600000001,
+        "high": 1.3229128032783173
+      },
+      "gpu_hours": {
+        "low": 2.0975204889211785,
+        "base": 4.1114508800000005,
+        "high": 10.583302426226538
+      },
+      "rate": null,
+      "rate_symbol": "R_NEB_B300",
+      "rate_status": "missing",
+      "cost_usd": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "cost_formula": {
+        "low": "2.1 × R_NEB_B300",
+        "base": "4.1 × R_NEB_B300",
+        "high": "10.6 × R_NEB_B300"
+      },
+      "evidence": [
+        "assumption",
+        "assumption (workload not yet measured)"
+      ],
+      "notes": [
+        "hardware evidence weak: provisional range"
+      ]
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "checkpoint": "UNRESOLVED",
+      "checkpoint_resolved": false,
+      "site": "Nebius",
+      "hardware": "8× B300",
+      "precision": "unknown",
+      "memory_fit": "unconfirmed",
+      "model_hours": {
+        "low": 0.2621900611151473,
+        "base": 0.5139313600000001,
+        "high": 1.3229128032783173
+      },
+      "gpu_hours": {
+        "low": 2.0975204889211785,
+        "base": 4.1114508800000005,
+        "high": 10.583302426226538
+      },
+      "rate": null,
+      "rate_symbol": "R_NEB_B300",
+      "rate_status": "missing",
+      "cost_usd": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "cost_formula": {
+        "low": "2.1 × R_NEB_B300",
+        "base": "4.1 × R_NEB_B300",
+        "high": "10.6 × R_NEB_B300"
+      },
+      "evidence": [
+        "assumption",
+        "assumption (workload not yet measured)"
+      ],
+      "notes": [
+        "hardware evidence weak: provisional range"
+      ]
+    }
+  ],
+  "known_cost_usd": {
+    "low": 0.4139893502676722,
+    "base": 0.8093208631520001,
+    "high": 2.069180210357483
+  },
+  "formula_gpu_hours": {
+    "R_AIF_H100": {
+      "low": 1.8337680089502388,
+      "base": 3.5885857083999997,
+      "high": 9.19233687860143
+    },
+    "R_AIF_B300": {
+      "low": 4.189705889066481,
+      "base": 8.208845536000002,
+      "high": 21.079714565406803
+    },
+    "R_NEB_B300": {
+      "low": 4.195040977842357,
+      "base": 8.222901760000001,
+      "high": 21.166604852453077
+    }
+  },
+  "total_formula": {
+    "low": "0.41 USD + 1.8 × R_AIF_H100 + 4.2 × R_AIF_B300 + 4.2 × R_NEB_B300",
+    "base": "0.81 USD + 3.6 × R_AIF_H100 + 8.2 × R_AIF_B300 + 8.2 × R_NEB_B300",
+    "high": "2.07 USD + 9.2 × R_AIF_H100 + 21.1 × R_AIF_B300 + 21.2 × R_NEB_B300"
+  },
+  "notes": [
+    "Ranges multiply speed and output-length multipliers at the same bound (low×low, high×high), so low/high are wide on purpose.",
+    "AI Farm internal rates are not in this repo: costs stay as GPU-hours × symbol until supplied.",
+    "B300 multi-GPU entries have weak hardware evidence: provisional ranges only.",
+    "Unresolved checkpoints must be pinned before any of these numbers are used for a decision."
+  ],
+  "mock": true
+}

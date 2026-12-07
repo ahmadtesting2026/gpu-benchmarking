@@ -1,0 +1,10 @@
+pilot_id: U04
+status: approved
+pass_threshold: 0.6
+question_summary: How Dataset.interp() preserves CRS/geospatial attributes (variable and dataset level)
+items:
+  - {id: F1, kind: required_fact, weight: 3, text: "Explains that CRS is preserved as ordinary attributes through generic attribute propagation during interpolation (not through special reprojection/CRS-aware logic).", auto_keywords: [["attrs"]]}
+  - {id: F2, kind: required_fact, weight: 2, text: "Variable level: missing.interp (xarray/core/missing.py) builds the result Variable with attrs=var.attrs.", auto_keywords: [["missing.py", "missing.interp"]]}
+  - {id: F3, kind: required_fact, weight: 2, text: "Dataset level: Dataset.interp returns via _replace_with_new_dims/_replace, which keeps a copy of the dataset attrs by default.", auto_keywords: [["_replace"]]}
+  - {id: F4, kind: required_fact, weight: 1, text: "Mentions supporting evidence such as the rasterio backend storing CRS as an attribute or the interp tests asserting attrs are preserved.", auto_keywords: [["rasterio", "test_interp"]]}
+  - {id: C1, kind: correctness, weight: 1, text: "Does not invent CRS-aware reprojection or geospatial handling that the code lacks.", auto_keywords: []}

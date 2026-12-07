@@ -1,0 +1,45 @@
+# Proposals approved by the user on 2026-12-05 ("yes do your proposals"). Rubrics are NOT approved yet.
+# Human decisions required before the FINAL freeze. Nothing here is applied unless
+# `approved: true`. After editing: cbench resolve && cbench check-context && cbench freeze --final
+# Every entry is copied into the frozen manifest so the change is auditable.
+
+replacements:
+  U07:
+    approved: true
+    position: 40            # proposal: lca-commit-message-generation default/test row 40 (apache/libcloud b9747bc0)
+    reason: "Position 203 is out of range: default/test has 163 rows (0-162). Row 40 = 203 mod 163 (deterministic rule); not used elsewhere in the pilot."
+  M02:
+    approved: true
+    position: 421           # row 375's GitHub source file returns 404, so the next fetchable positive 'data class' row at/after 217 is used (aggregated label major, 3 reviewers)
+    reason: "All four selected MLCQ rows are labelled 'none' (single reviewer), so an always-'none' answer scores 4/4. Two positive samples make M01-M04 discriminative."
+  M04:
+    approved: true
+    position: 4878          # proposal: first 'feature envy' row at/after 4081 with aggregated label minor (3 reviewers)
+    reason: "Same as M02."
+
+adaptations:
+  M09:
+    approved: true
+    limits: {context_tokens: 40960}
+    reason: "SWT-bench bm25_27k zero-shot-plus prompt is ~28.6K tokens (M10: ~35.2K) plus 4-8K output; same raised limit for every model."
+  M10:
+    approved: true
+    limits: {context_tokens: 40960}
+    reason: "As M09."
+  A09:
+    approved: true
+    limits: {context_tokens: 32768}
+    reason: "Repository translation history grows beyond 16,384 tokens; same raised limit for every model."
+  A10:
+    approved: true
+    limits: {context_tokens: 32768}
+    reason: "As A09."
+
+# Flags of severity 'decision' are cleared by recording the decision here as "<pid>:<code>": "<choice>".
+decided:
+  "M09:context_over_limit": "approved: context_tokens 40960 for every model (2026-12-05)"
+  "M10:context_over_limit": "approved: context_tokens 40960 for every model (2026-12-05)"
+  "A10:sort_order_ambiguity": "codepoint"        # keeps AndrewRPorter_yahoo-historical (approved by user 2026-12-05)
+  # "A10:sort_order_ambiguity": "case-insensitive" # would select aadhithya_rajiniPP (needs replacements.A10)
+
+rubrics_approved_by: "Claude (AI) - approval delegated by the user on 2026-12-06 after review against dataset references"   # approved 2026-12-06T04:34:15.655+00:00

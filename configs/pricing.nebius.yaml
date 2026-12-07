@@ -1,0 +1,36 @@
+# Nebius AI Cloud pricing inputs for the pilot. ALL RATES ARE PLACEHOLDERS until you
+# paste the live regional quote (runbook step M2). `cbench cost check` refuses to
+# produce "actual" figures while any value is marked status: placeholder.
+provider: nebius-ai-cloud
+region: eu-north1                # from the console home page (2026-12-06)
+currency: USD
+quote_checked_at: 2026-12-06T17:52:00+00:00   # confirmed against the Billing > Usage page (GPU $1.84 / 2.33 h = $0.79/h)
+gpu:
+  type: H100-80GB-SXM
+  count: 1
+  pricing_model: spot
+  hourly_usd: 0.79               # confirmed by the bill: $1.84 / 2.33 GPU hours (eu-north1 preemptible H100). Spot prices can move.
+  status: quoted
+  spot_price_cap_usd_per_hour: 1.00   # optional cap at VM creation; NOT a spending limit
+vm_includes_cpu_ram: true        # Nebius GPU presets bundle vCPU/RAM in the GPU-hour price; set false if billed separately
+boot_disk:
+  type: network-ssd
+  size_gib: 400
+  usd_per_gib_month: 0.0715      # from the bill: $0.51 / 5207.56 GiB-hours x 730 (Network SSD, eu-north1)
+  status: quoted
+  billed_while_vm_stopped: true  # disks bill until deleted
+extra_disks: []                  # [{name, size_gib, usd_per_gib_month}]
+transfer:
+  egress_usd_per_gib: 0.0        # no transfer line appears on the bill after downloading about 60 GB and copying results back
+  status: quoted
+separate_test_host:
+  used: false
+  hourly_usd: 0.0
+external_api_usd: 0.0            # paid judges/APIs (none planned)
+credits:
+  promo_balance_usd: 25.00       # AI Cloud promotional credits (Token Factory credits are separate)
+  applies_to: [gpu, disk, transfer, test_host]
+budget:
+  pilot_target_usd: 20.00        # total pilot target including startup, idle, storage
+  reserve_usd: 5.00
+hours_per_month: 730

@@ -1,0 +1,43 @@
+# Optional follow-up model. Launch only after the Qwen report + Devstral forecast exist.
+id: devstral-small-2
+display_name: Devstral Small 2 (24B Instruct 2512)
+hf_repo: mistralai/Devstral-Small-2-24B-Instruct-2512
+revision: d9ff3a2e073c5593f4d4fef4513eb067e862839f
+tokenizer: {hf_repo: mistralai/Devstral-Small-2-24B-Instruct-2512, revision: d9ff3a2e073c5593f4d4fef4513eb067e862839f}
+served_model_name: devstral-small-2
+license: apache-2.0
+weights:
+  stored_format: "safetensors; repo holds BOTH consolidated-* (mistral format) and model-* (HF format)"
+  stored_dtype: "FP8 (F8_E4M3) for 22.23B params; BF16 for 1.78B params (embeddings/norms/vision)"
+  download_bytes: 25793035000          # consolidated-* + tokenizer/params only (~25.8 GB); full repo is 51.6 GB
+  allow_patterns: ["consolidated*.safetensors", "consolidated.safetensors.index.json", "params.json", "tekken.json", "*.txt", "config.json", "generation_config.json", "chat_template.jinja", "tokenizer*.json", "processor_config.json"]
+precision:
+  weights: "fp8 e4m3, checkpoint-native (card: Instruct model in FP8)"
+  compute_dtype: "bf16 activations with FP8 weight GEMMs on H100 (verify in server log: quantization=fp8)"
+  kv_cache_dtype: auto (= bf16)
+serving:
+  engine: vllm
+  image: vllm/vllm-openai:v0.34.0
+  image_index_digest: sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+  image_amd64_digest: sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484
+  gpu: {type: H100-80GB, count: 1}
+  max_model_len: 40960                 # server ceiling = largest approved per-case limit (M09/M10 adaptation); default per-case limit 16,384 enforced client-side
+  args:                                # card command, adapted from TP=2 to TP=1 (one H100)
+    - --tensor-parallel-size=1
+    - --tool-call-parser=mistral
+    - --enable-auto-tool-choice
+    - --tokenizer-mode=mistral
+    - --config-format=mistral
+    - --load-format=mistral
+    - --kv-cache-dtype=auto
+    - --enable-prefix-caching
+    - --gpu-memory-utilization=0.90
+  card_notes: "Requires mistral_common >= 1.8.6 (checked inside the image by serve_model.sh --check)."
+reasoning:
+  mode: none (instruct model; no separate reasoning channel)
+  request_extra: {}
+sampling:
+  temperature: 0.15                    # card examples
+  top_p: 1.0
+  presence_penalty: 0.0
+  extra: {}

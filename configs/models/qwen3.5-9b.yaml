@@ -1,0 +1,47 @@
+# Primary model. Values verified against the model card at the pinned revision
+# (README.md @ c202236...) on 2026-12-04; re-verify flags on the VM with
+# ops/scripts/serve_model.sh --check before downloading weights.
+id: qwen3.5-9b
+display_name: Qwen3.5-9B
+hf_repo: Qwen/Qwen3.5-9B
+revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+tokenizer: {hf_repo: Qwen/Qwen3.5-9B, revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a}
+served_model_name: qwen3.5-9b
+license: apache-2.0
+weights:
+  stored_format: safetensors (4 shards)
+  stored_dtype: BF16                   # HF metadata: 9,653,100,528 BF16 params + 3,840 F32
+  download_bytes: 19329393661          # whole repo at the pinned revision
+  allow_patterns: ["*.json", "*.safetensors", "*.txt", "*.jinja", "merges.txt", "vocab.json", "LICENSE"]
+precision:
+  weights: bf16
+  compute_dtype: bf16                  # --dtype bfloat16
+  kv_cache_dtype: auto (= bf16)        # --kv-cache-dtype auto; verify in server log line "KV cache dtype"
+serving:
+  engine: vllm
+  image: vllm/vllm-openai:v0.34.0
+  image_index_digest: sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+  image_amd64_digest: sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484
+  gpu: {type: H100-80GB, count: 1}
+  max_model_len: 40960                 # server ceiling = largest approved per-case limit (M09/M10 adaptation); default per-case limit 16,384 enforced client-side
+  args:                                # from the model card's "Tool Use" vLLM command + text-only flag
+    - --dtype=bfloat16
+    - --kv-cache-dtype=auto
+    - --tensor-parallel-size=1
+    - --reasoning-parser=qwen3
+    - --enable-auto-tool-choice
+    - --tool-call-parser=qwen3_coder
+    - --language-model-only           # card: text-only serving frees vision-encoder memory
+    - --enable-prefix-caching
+    - --gpu-memory-utilization=0.90
+  card_notes: >
+    Card recommends >=128K context to preserve thinking quality. The pilot uses a 16,384
+    starting limit per the plan; truncations (finish_reason=length) are counted and reported.
+reasoning:
+  mode: thinking (model default)
+  request_extra: {chat_template_kwargs: {enable_thinking: true}}
+sampling:                              # card: "Thinking mode for precise coding tasks"
+  temperature: 0.6
+  top_p: 0.95
+  presence_penalty: 0.0
+  extra: {top_k: 20, min_p: 0.0, repetition_penalty: 1.0}

@@ -1,0 +1,9 @@
+# PRE-PILOT PRIOR workload profile (seconds per case, Qwen3.5-9B on 1x H100, concurrency 1).
+# Planning assumptions only — replaced by measured values once the pilot report exists.
+status: assumption (not measured)
+per_case_seconds:
+  understanding: {model: 90, tools: 3, grading: 1}
+  generation: {model: 45, tools: 0, grading: 15}
+  maintenance: {model: 120, tools: 5, grading: 240}
+  agentic_bfcl: {model: 60, tools: 1, grading: 2}
+  agentic_translation: {model: 1500, tools: 300, grading: 300}

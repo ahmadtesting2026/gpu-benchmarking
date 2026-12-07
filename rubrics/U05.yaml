@@ -1,0 +1,9 @@
+pilot_id: U05
+status: approved
+pass_threshold: 0.6
+question_summary: Commit message for cupy array-API shift operators diff
+items:
+  - {id: F1, kind: required_fact, weight: 3, text: "Says the left/right shift operators (__lshift__/__rshift__ and reflected/in-place forms) now return the type-promoted dtype instead of casting to the first operand's dtype.", auto_keywords: [["shift"], ["promot"]]}
+  - {id: F2, kind: required_fact, weight: 2, text: "Gives the reason: the array API spec changed / consistency with the other elementwise operators.", auto_keywords: [["spec", "consisten"]]}
+  - {id: C1, kind: communication, weight: 2, text: "Format: imperative subject line of at most 72 characters, blank line, short body.", auto_keywords: []}
+  - {id: C2, kind: correctness, weight: 1, text: "Makes no claim the diff does not support (e.g. new tests, unrelated functions, performance).", auto_keywords: []}

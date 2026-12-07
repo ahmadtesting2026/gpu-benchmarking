@@ -1,0 +1,53 @@
+{
+  "name": "chain-AG-31",
+  "schema": 1,
+  "frozen_at": "2026-12-06T22:19:19.130+00:00",
+  "freeze_status": "final",
+  "open_items": [],
+  "decisions": [],
+  "category_counts": {
+    "agentic": 1
+  },
+  "evaluator_pins": {
+    "klavis_multistep_swe": "346719bbb9eb9afaf16ac1eda038cff87ca9f343"
+  },
+  "membership_note": "Finalist chain; separate from the 40-case pilot.",
+  "cases": [
+    {
+      "pilot_id": "AG-31",
+      "category": "agentic",
+      "subtask": "multi_step_chain",
+      "mode": "chain",
+      "source": {
+        "name": "klavis_multistep_swe",
+        "dataset": "Klavis AI Multi-step SWE",
+        "url": "https://github.com/Klavis-AI/Multi-step-SWE",
+        "version": "346719bbb9eb9afaf16ac1eda038cff87ca9f343",
+        "native_id": "tasks/react-classes-to-19",
+        "record_sha256": "3c8f8617cd055e4f8622b76142f01e81bbe75361e5217c01ad5bf5e42e741fe5"
+      },
+      "repository": null,
+      "prompt_builder": "chain_v1",
+      "grader": "klavis_chain_v1",
+      "allowed_tools": [
+        "bash",
+        "read_file",
+        "write_file",
+        "replace_in_file",
+        "list_dir",
+        "search"
+      ],
+      "support_status": "supported",
+      "input_hash": "3c8f8617cd055e4f8622b76142f01e81bbe75361e5217c01ad5bf5e42e741fe5",
+      "hidden_hash": "8b9d8b661ab93b590b4f203b5006fcc19351d6c6a96e4c64a77a4a46678c246b",
+      "flags": [
+        {
+          "code": "long_chain",
+          "severity": "info",
+          "message": "8 dependent steps; agent caps total 16.0 h, verifier caps 6.0 h."
+        }
+      ]
+    }
+  ],
+  "manifest_sha256": "3272f5498ac5a20d6184696f1812c4139028c399975128f90c58e18907c39b56"
+}

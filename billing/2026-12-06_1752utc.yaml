@@ -1,0 +1,11 @@
+# Nebius Billing -> Usage page snapshot ("Last updated 17:52 UTC", period 06 Nov - 06 Dec 2026), read by the user on 2026-12-06.
+# Partial: the disk keeps billing after this snapshot until it is deleted, and the page lags real time.
+gpu_usd: 1.84                  # Preemptible NVIDIA H100 NVLink, eu-north1: 2.33 GPU hours
+storage_usd: 0.51              # Disk (Network SSD): 5207.56 GiB hours = 400 GiB x 13.02 h
+transfer_usd: 0.00             # none billed
+test_host_usd: 0.00
+api_judge_usd: 0.00
+# Virtual Networks / Public IP address: 2.35 IP hours, $0.00 (not charged)
+credits_applied_usd: 2.35      # = usage total; the balance ($25.00 - $22.63 = $2.37) already includes about $0.02 the usage table has not shown yet
+net_paid_usd: 0.00             # balance covers everything; no card charge
+balance_usd: 22.63

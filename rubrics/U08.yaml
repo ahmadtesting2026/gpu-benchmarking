@@ -1,0 +1,10 @@
+pilot_id: U08
+status: approved
+pass_threshold: 0.6
+question_summary: ftrack_api tutorial "Using review sessions"
+items:
+  - {id: F1, kind: required_fact, weight: 2, text: "Shows querying review sessions (session.query('ReviewSession ...')) and/or via project['review_sessions'].", auto_keywords: [["ReviewSession"], ["query", "review_sessions"]]}
+  - {id: F2, kind: required_fact, weight: 2, text: "Shows creating a ReviewSession and ReviewSessionObject with Session.create (linking asset version and review session).", auto_keywords: [["ReviewSessionObject"]]}
+  - {id: F3, kind: required_fact, weight: 2, text: "Shows managing invitees: create ReviewSessionInvitee, delete with Session.delete.", auto_keywords: [["ReviewSessionInvitee"]]}
+  - {id: F4, kind: required_fact, weight: 2, text: "Documents Session.send_review_session_invite and send_review_session_invites (single vs batch email).", auto_keywords: [["send_review_session_invite"]]}
+  - {id: C1, kind: correctness, weight: 1, text: "Uses only API calls that exist in ftrack_api/session.py; includes session.commit() where persistence is needed.", auto_keywords: [["commit"]]}

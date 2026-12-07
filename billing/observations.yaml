@@ -1,0 +1,12 @@
+# Nebius Billing > Usage page readings (screenshots in docs/nebius_console_screens/, gitignored). These are OBSERVATIONS for
+# comparison with the timeline estimate; they are NOT applied as a bill (the page lags the clock and covered only part of the day).
+# `covers_to_utc` is the page's "Last updated" time.
+observations:
+  - {screen: 29, read_at: "2026-12-06 after session A (about 19:5x UTC)", covers_to_utc: "2026-12-06T19:03:00+00:00", gpu_hours: 2.60, gpu_usd: 2.08, disk_gib_hours: 5658.44, disk_usd: 0.55, total_usd: 2.63, balance_usd: 21.83,
+     note: "day 1 only (sessions A, B, C not in it); day 1 billed 2.60 GPU-h against 2.35 h in my timeline"}
+  - {screen: 32, read_at: "2026-12-06 after session B (about 21:0x UTC)", covers_to_utc: "2026-12-06T19:35:00+00:00", gpu_hours: 3.14, gpu_usd: 2.57, disk_gib_hours: 5875.00, disk_usd: 0.57, total_usd: 3.14, balance_usd: 21.49,
+     note: "day 1 plus the first 31 minutes of session A"}
+  - {screen: 33, read_at: "2026-12-06 before session C (about 22:0x UTC)", covers_to_utc: "2026-12-06T20:08:00+00:00", gpu_hours: 3.45, gpu_usd: 2.82, disk_gib_hours: 6086.89, disk_usd: 0.59, total_usd: 3.41, balance_usd: 21.48,
+     note: "day 1 plus all of session A; session A billed 0.85 GPU-h against 0.86 h in my timeline"}
+  - {screen: 35, read_at: "2026-12-06 after session C (about 23:4x UTC)", covers_to_utc: "2026-12-06T22:37:00+00:00", gpu_hours: 4.00, gpu_usd: 3.30, disk_gib_hours: 7084.67, disk_usd: 0.69, total_usd: 3.99, balance_usd: 20.52,
+     note: "day 1 + sessions A and B in full + the first 11 minutes of session C; 2.60 + 0.86 + 0.37 + 0.18 = 4.01 h expected from my timeline, 4.00 billed: sessions A, B and C agree within 0.01 h (day 1 is the only gap, +0.25 h billed)"}

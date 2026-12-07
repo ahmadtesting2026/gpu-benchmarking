@@ -1,0 +1,11 @@
+pilot_id: U10
+status: approved
+pass_threshold: 0.6
+question_summary: mitogen "Getting Started" documentation
+items:
+  - {id: F1, kind: required_fact, weight: 2, text: "Explains constructing a Broker and Router as the starting point (broker thread multiplexes IO; router dispatches messages).", auto_keywords: [["Broker"], ["Router"]]}
+  - {id: F2, kind: required_fact, weight: 2, text: "Stresses that Broker.shutdown() must be called reliably (or use mitogen.utils.run_with_router).", auto_keywords: [["shutdown", "run_with_router"]]}
+  - {id: F3, kind: required_fact, weight: 2, text: "Shows creating contexts (router.local(), and/or sudo/ssh) .", auto_keywords: [["local("]]}
+  - {id: F4, kind: required_fact, weight: 2, text: "Shows calling functions remotely with Context.call / call_async and handling CallError.", auto_keywords: [["call"]]}
+  - {id: F5, kind: required_fact, weight: 1, text: "Mentions logging setup (mitogen.utils.log_to_file or MITOGEN_LOG_LEVEL) or the threading/trust caveats.", auto_keywords: [["log_to_file", "MITOGEN_LOG_LEVEL", "thread"]]}
+  - {id: C1, kind: correctness, weight: 1, text: "Uses only APIs present in mitogen/core.py and mitogen/parent.py (or master) at this commit.", auto_keywords: []}
